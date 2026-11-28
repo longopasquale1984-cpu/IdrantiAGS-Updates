@@ -1,7 +1,7 @@
 {
-  "versionCode": 46,
-  "versionName": "1.0.45",
-  "notes": "Storico: fatture e amministrazione separate da contanti/POS, totale giornata senza doppioni; recupero importi dalle cifre conservate negli interventi. Nuovo Modifica intervento nello storico: lavorazioni, data, note, fattura/amministrazione, totale e pagamenti. Salva modifiche aggiorna lo stesso intervento senza duplicare né rinnovare di nuovo le pulizie.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.45.apk",
-  "sha256": "046f9c9cc0d60e902529347d51fdd9690e05f4e724d2c1917d4d32583adef092"
+  "versionCode": 47,
+  "versionName": "1.0.46",
+  "notes": "Storico: tutti gli importi riferiti alla data intervento, anche con incasso in un altro giorno. Tocca Totale, Bancomat/POS, Contanti o Fatture per aprire una lista compatta con nomi e importi. Data pagamento proposta uguale alla data intervento, modificabile; se lasciata vuota usa la data intervento. Fatture/amministrazione sempre separate dai contanti.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.46.apk",
+  "sha256": "35d5140d35224dfe9d7f71306d02abe41e24cd708425c87581748dfa2c78d352"
 }
