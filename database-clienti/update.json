@@ -1,7 +1,7 @@
 {
-  "versionCode": 48,
-  "versionName": "1.0.47",
-  "notes": "Storico: riquadri importi più compatti e scorrimento orizzontale delle date anche su importi e intestazione. Mappa: tieni premuto un punto per creare un nuovo cliente o aggiungere un luogo a un cliente esistente. Il luogo usa il punto scelto, con ricerca di via/comune modificabili; trascinamento e zoom a due dita annullano la pressione prolungata.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.47.apk",
-  "sha256": "80085402a4441dc440c28d5af7586c81599afd7d487a1f6ae52d3224fe6a83c1"
+  "versionCode": 49,
+  "versionName": "1.0.48",
+  "notes": "Mappa: nome cliente molto vicino sopra l’icona, senza sovrapposizione. Se il cliente ha più luoghi, il nome del luogo compare tra nome cliente e icona; se manca il nome, viene mostrato l’indirizzo. Spazi e testo delle etichette compatti.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.48.apk",
+  "sha256": "f63db2b8ebd388b0e9abf86e84a1fdbdeba758eee86852e4e3d15dfe14f59a31"
 }
