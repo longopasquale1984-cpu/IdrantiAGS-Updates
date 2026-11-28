@@ -1,7 +1,7 @@
 {
-  "versionCode": 47,
-  "versionName": "1.0.46",
-  "notes": "Storico: tutti gli importi riferiti alla data intervento, anche con incasso in un altro giorno. Tocca Totale, Bancomat/POS, Contanti o Fatture per aprire una lista compatta con nomi e importi. Data pagamento proposta uguale alla data intervento, modificabile; se lasciata vuota usa la data intervento. Fatture/amministrazione sempre separate dai contanti.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.46.apk",
-  "sha256": "35d5140d35224dfe9d7f71306d02abe41e24cd708425c87581748dfa2c78d352"
+  "versionCode": 48,
+  "versionName": "1.0.47",
+  "notes": "Storico: riquadri importi più compatti e scorrimento orizzontale delle date anche su importi e intestazione. Mappa: tieni premuto un punto per creare un nuovo cliente o aggiungere un luogo a un cliente esistente. Il luogo usa il punto scelto, con ricerca di via/comune modificabili; trascinamento e zoom a due dita annullano la pressione prolungata.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.47.apk",
+  "sha256": "80085402a4441dc440c28d5af7586c81599afd7d487a1f6ae52d3224fe6a83c1"
 }
