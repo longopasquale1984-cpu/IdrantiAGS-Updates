@@ -1,7 +1,7 @@
 {
-  "versionCode": 45,
-  "versionName": "1.0.44",
-  "notes": "Incassa totale leggibile. Saldo manuale anche superiore al listino; acconti con residuo conservati. Agenda più compatta, senza frecce data in Agenda e Storico. Storico: totale incassato, Bancomat/POS, contanti, fatture incluse quelle gestite dall’amministrazione. Incassi per data pagamento, fatture per data intervento.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.44.apk",
-  "sha256": "8a40702a07196aebf3a136731ba64feab6abdd0423cca32a43c6cf1eee69d9bb"
+  "versionCode": 46,
+  "versionName": "1.0.45",
+  "notes": "Storico: fatture e amministrazione separate da contanti/POS, totale giornata senza doppioni; recupero importi dalle cifre conservate negli interventi. Nuovo Modifica intervento nello storico: lavorazioni, data, note, fattura/amministrazione, totale e pagamenti. Salva modifiche aggiorna lo stesso intervento senza duplicare né rinnovare di nuovo le pulizie.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.45.apk",
+  "sha256": "046f9c9cc0d60e902529347d51fdd9690e05f4e724d2c1917d4d32583adef092"
 }
