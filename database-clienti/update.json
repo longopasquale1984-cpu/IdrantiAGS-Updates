@@ -1,7 +1,7 @@
 {
-  "versionCode": 44,
-  "versionName": "1.0.43",
-  "notes": "Stile 3D morbido più evidente: pulsanti bombati, schede color crema, bordi arrotondati, ombre più profonde e icone in rilievo. Funzioni, disposizione e dimensioni dei comandi conservate.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.43.apk",
-  "sha256": "2cb76b3f8443ee1e5f0bb3908d34e6a6bd8e2dd72b3f77a40bbcf4355f77745f"
+  "versionCode": 45,
+  "versionName": "1.0.44",
+  "notes": "Incassa totale leggibile. Saldo manuale anche superiore al listino; acconti con residuo conservati. Agenda più compatta, senza frecce data in Agenda e Storico. Storico: totale incassato, Bancomat/POS, contanti, fatture incluse quelle gestite dall’amministrazione. Incassi per data pagamento, fatture per data intervento.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.44.apk",
+  "sha256": "8a40702a07196aebf3a136731ba64feab6abdd0423cca32a43c6cf1eee69d9bb"
 }
