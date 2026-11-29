@@ -1,7 +1,7 @@
 {
-  "versionCode": 50,
-  "versionName": "1.0.49",
-  "notes": "Storico: quattro riquadri importi bassi su una sola riga, ancora toccabili per aprire nomi e importi. Mappa: tieni premuta un’icona, scegli Sposta posizione, trascina e Salva posizione. Annulla o Indietro ripristinano il punto precedente. Cambia solo la posizione del luogo selezionato: nome, via, civico e dati della scheda restano invariati.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.49.apk",
-  "sha256": "683b02f612f1101fd46935ce8d28d71e19c87678c0f07b10816b33d9e621e34c"
+  "versionCode": 51,
+  "versionName": "1.0.50",
+  "notes": "Finanze e Mappa nella barra inferiore con icone 3D morbide. Ricerca doppioni in alto a destra nella sezione Clienti. Schermata Oggi più libera. Dati e funzioni conservati.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.50.apk",
+  "sha256": "a7349b19a2a95fa0e364d86c02468f9e57ec972d6d94fe2ac040524d725c42a6"
 }
