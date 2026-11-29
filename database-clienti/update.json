@@ -1,7 +1,7 @@
 {
-  "versionCode": 51,
-  "versionName": "1.0.50",
-  "notes": "Finanze e Mappa nella barra inferiore con icone 3D morbide. Ricerca doppioni in alto a destra nella sezione Clienti. Schermata Oggi più libera. Dati e funzioni conservati.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.50.apk",
-  "sha256": "a7349b19a2a95fa0e364d86c02468f9e57ec972d6d94fe2ac040524d725c42a6"
+  "versionCode": 52,
+  "versionName": "1.0.51",
+  "notes": "Agenda: campo Intervento richiesto visibile prima di arrivare e durante la compilazione del lavoro, separato dalle note eseguite. Nuove tipologie Polizia e Carabinieri con icone 3D morbide nella lista clienti e sulla mappa.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.51.apk",
+  "sha256": "ab5525d99f0617ae9707b6d4f9621e0d09d86ea8fd1c8062a9461bc3d3e36c17"
 }
