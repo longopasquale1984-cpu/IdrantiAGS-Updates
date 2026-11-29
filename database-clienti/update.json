@@ -1,7 +1,7 @@
 {
-  "versionCode": 53,
-  "versionName": "1.0.52",
-  "notes": "Schede clienti: icona 3D grande in alto a destra, tipologia e numero luoghi sotto il nome. Agenda: apertura sul primo giorno con appuntamenti da eseguire da oggi in avanti, con giorno della settimana. Mappa: selettore Giornata/Tutti e data; mostra solo le sedi degli appuntamenti della giornata scelta.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.52.apk",
-  "sha256": "5fad173bc30fe4d5625cee404e143aec8190131e859fe2190e518ff76987d011"
+  "versionCode": 54,
+  "versionName": "1.0.53",
+  "notes": "Schede clienti più compatte: eliminati gli spazi vuoti mantenendo grandi le icone. Mappa Giornata: numeri in ordine di orario degli appuntamenti. Più visite alla stessa sede mostrano tutti i numeri sulla stessa icona. In Tutti i numeri sono nascosti.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.53.apk",
+  "sha256": "0d98bffb7585201ddbfe0b802fb6115711042a2055c80e776cf55d6ff04b7e87"
 }
