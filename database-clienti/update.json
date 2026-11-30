@@ -1,7 +1,7 @@
 {
-  "versionCode": 55,
-  "versionName": "1.0.54",
-  "notes": "Clienti e tipologie dei luoghi in ordine alfabetico italiano, anche nella ricerca, nei filtri e nei menu di selezione. Dati, icone e scelte salvate conservati.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.54.apk",
-  "sha256": "3773dfb027cdc29c25257a009943d8f34a2823ad000578737392e5c594a848b2"
+  "versionCode": 56,
+  "versionName": "1.0.55",
+  "notes": "Barra inferiore: Oggi, Agenda, Clienti, Storico, Finanze, Mappa. Rimossi i pulsanti Pulizie e Sospesi dalla barra. Agenda spostata da Oggi alla seconda posizione in basso; azioni Intervento e Aggiungi appuntamento distribuite su due colonne.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.55.apk",
+  "sha256": "f9eb8bd06766e5c3917e6e86ba856f77c9dc406198a723d11e22af5f75ed19b9"
 }
