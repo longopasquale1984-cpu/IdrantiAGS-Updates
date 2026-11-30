@@ -1,7 +1,7 @@
 {
-  "versionCode": 54,
-  "versionName": "1.0.53",
-  "notes": "Schede clienti più compatte: eliminati gli spazi vuoti mantenendo grandi le icone. Mappa Giornata: numeri in ordine di orario degli appuntamenti. Più visite alla stessa sede mostrano tutti i numeri sulla stessa icona. In Tutti i numeri sono nascosti.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.53.apk",
-  "sha256": "0d98bffb7585201ddbfe0b802fb6115711042a2055c80e776cf55d6ff04b7e87"
+  "versionCode": 55,
+  "versionName": "1.0.54",
+  "notes": "Clienti e tipologie dei luoghi in ordine alfabetico italiano, anche nella ricerca, nei filtri e nei menu di selezione. Dati, icone e scelte salvate conservati.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.54.apk",
+  "sha256": "3773dfb027cdc29c25257a009943d8f34a2823ad000578737392e5c594a848b2"
 }
