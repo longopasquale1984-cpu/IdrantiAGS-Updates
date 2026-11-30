@@ -1,7 +1,7 @@
 {
-  "versionCode": 57,
-  "versionName": "1.0.56",
-  "notes": "Aggiornamento grafico completo: sei nuove icone 3D morbide, Oggi e Agenda distinti; nuova icona app con sfondo trasparente. Schede più pulite, ombre leggere, pulsanti e campi coordinati, colori dei pagamenti più riconoscibili. Funzioni e disposizione conservate.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.56.apk",
-  "sha256": "571960e63a12505917acb18fd153734234e308ae93f5be5e8d66b30667ce212f"
+  "versionCode": 58,
+  "versionName": "1.0.57",
+  "notes": "Nuovo pulsante Tema in alto: sette stili salvati, inclusi i sei proposti e Bosco e rovine ispirato a The Last of Us. Icone 3D morbide sui pulsanti. Rimossa Altre azioni: comandi appuntamento diretti e compatti. Agenda: scorrimento fra giornate con appuntamenti, evitando giorni vuoti e date passate vuote.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.57.apk",
+  "sha256": "805d1dfa145bcecd2a1a93a420e641df9957617731b55afaa31c5a193921ff95"
 }
