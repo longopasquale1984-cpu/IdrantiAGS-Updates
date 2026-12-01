@@ -1,7 +1,7 @@
 {
-  "versionCode": 58,
-  "versionName": "1.0.57",
-  "notes": "Nuovo pulsante Tema in alto: sette stili salvati, inclusi i sei proposti e Bosco e rovine ispirato a The Last of Us. Icone 3D morbide sui pulsanti. Rimossa Altre azioni: comandi appuntamento diretti e compatti. Agenda: scorrimento fra giornate con appuntamenti, evitando giorni vuoti e date passate vuote.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.57.apk",
-  "sha256": "805d1dfa145bcecd2a1a93a420e641df9957617731b55afaa31c5a193921ff95"
+  "versionCode": 59,
+  "versionName": "1.0.58",
+  "notes": "Lavorazioni: icone 3D specifiche e coerenti con ogni descrizione. Corretta la deformazione delle icone. Pulsanti più compatti, quattro per riga, con nomi più leggibili. Quantità, ore e importi conservano il funzionamento precedente.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.58.apk",
+  "sha256": "edd26c7440464875d6ec7ef281d87dd18e7e41dd8fa5c515766c2dbe4db38763"
 }
