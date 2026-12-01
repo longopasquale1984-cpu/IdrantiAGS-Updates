@@ -1,7 +1,7 @@
 {
-  "versionCode": 62,
-  "versionName": "1.0.61",
-  "notes": "Mappa su Oggi con appuntamenti, altrimenti Tutti. Spunta verde eseguiti, numero e orario per i prossimi. Percorso stradale in ordine appuntamenti e chilometri totali tra le tappe.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.61.apk",
-  "sha256": "f83a9a22754f0cddd1abb232143e183ff42a6968568102a0f13d00acfd3e3e1b"
+  "versionCode": 63,
+  "versionName": "1.0.62",
+  "notes": "Sede Via Viazzolo Corto 9, Guastalla. Totale percorso: sede, clienti in ordine appuntamenti, ritorno alla sede. Comandi mappa compatti e indicatori sotto le icone.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.62.apk",
+  "sha256": "045d1564ef1f9c22111dcf310e2c8130e0ab258880a7c69c47702b854bc86ce9"
 }
