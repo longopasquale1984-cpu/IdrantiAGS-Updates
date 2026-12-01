@@ -1,7 +1,7 @@
 {
-  "versionCode": 63,
-  "versionName": "1.0.62",
-  "notes": "Sede Via Viazzolo Corto 9, Guastalla. Totale percorso: sede, clienti in ordine appuntamenti, ritorno alla sede. Comandi mappa compatti e indicatori sotto le icone.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.62.apk",
-  "sha256": "045d1564ef1f9c22111dcf310e2c8130e0ab258880a7c69c47702b854bc86ce9"
+  "versionCode": 64,
+  "versionName": "1.0.63",
+  "notes": "Scheda cliente compatta: indirizzo senza ripetizioni, Intervento e Appuntamento principali, Aggiungi luogo accanto al titolo. Naviga e Modifica luogo; altre operazioni nella modifica. Riferimenti visibili solo se compilati. Storico unico con filtro luogo.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.63.apk",
+  "sha256": "3eeb19695d005f36cd15e81c38defbdc75f5844239ef31184ce55d20b71e2d6e"
 }
