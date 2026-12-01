@@ -1,7 +1,7 @@
 {
-  "versionCode": 66,
-  "versionName": "1.0.65",
-  "notes": "Un solo luogo: Intervento e Appuntamento aprono direttamente la scheda. Pi\u00f9 luoghi: pulsanti dentro ogni luogo e referente visibile, senza pulsanti generali duplicati. Scelta luogo limitata al cliente corretto.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.65.apk",
-  "sha256": "64addd222582321994f9d5f2381ae1e14ac0df012118988eb809a3f116733b89"
+  "versionCode": 68,
+  "versionName": "1.0.67",
+  "notes": "Schermata intervento compatta e una sola freccia indietro. In tutti i campi: primo tocco seleziona il contenuto, secondo tocco permette di modificare il testo. Inclusi note, importi e quantità.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.67.apk",
+  "sha256": "68749e53d3b460fe4d8cb97c638afdba3565d77d5d14e87222400c2d0dadc5d4"
 }
