@@ -1,7 +1,7 @@
 {
-  "versionCode": 61,
-  "versionName": "1.0.60",
-  "notes": "Conteggio clienti aggiornato dai filtri. Note e riferimenti vuoti nascosti. Pulsante Modifica con tutte le modifiche cliente. Azioni dei luoghi sempre visibili e compatte.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.60.apk",
-  "sha256": "df356b60201f5bdd97551e4bba00ddffc77baf1726da7a8893fda1d56251a474"
+  "versionCode": 62,
+  "versionName": "1.0.61",
+  "notes": "Mappa su Oggi con appuntamenti, altrimenti Tutti. Spunta verde eseguiti, numero e orario per i prossimi. Percorso stradale in ordine appuntamenti e chilometri totali tra le tappe.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.61.apk",
+  "sha256": "f83a9a22754f0cddd1abb232143e183ff42a6968568102a0f13d00acfd3e3e1b"
 }
