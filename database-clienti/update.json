@@ -1,7 +1,7 @@
 {
-  "versionCode": 59,
-  "versionName": "1.0.58",
-  "notes": "Lavorazioni: icone 3D specifiche e coerenti con ogni descrizione. Corretta la deformazione delle icone. Pulsanti più compatti, quattro per riga, con nomi più leggibili. Quantità, ore e importi conservano il funzionamento precedente.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.58.apk",
-  "sha256": "edd26c7440464875d6ec7ef281d87dd18e7e41dd8fa5c515766c2dbe4db38763"
+  "versionCode": 60,
+  "versionName": "1.0.59",
+  "notes": "Icone lavorazioni pi\u00f9 grandi e trasparenti. Selezione chiaramente visibile in verde con spunta in tutti i temi.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.59.apk",
+  "sha256": "7ff0c900215f84f139dcd7cbb8a5aeb30d5a7c322f50057b9548c0ed89c0186c"
 }
