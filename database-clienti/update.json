@@ -1,7 +1,7 @@
 {
-  "versionCode": 60,
-  "versionName": "1.0.59",
-  "notes": "Icone lavorazioni pi\u00f9 grandi e trasparenti. Selezione chiaramente visibile in verde con spunta in tutti i temi.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.59.apk",
-  "sha256": "7ff0c900215f84f139dcd7cbb8a5aeb30d5a7c322f50057b9548c0ed89c0186c"
+  "versionCode": 61,
+  "versionName": "1.0.60",
+  "notes": "Conteggio clienti aggiornato dai filtri. Note e riferimenti vuoti nascosti. Pulsante Modifica con tutte le modifiche cliente. Azioni dei luoghi sempre visibili e compatte.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.60.apk",
+  "sha256": "df356b60201f5bdd97551e4bba00ddffc77baf1726da7a8893fda1d56251a474"
 }
