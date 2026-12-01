@@ -1,7 +1,7 @@
 {
-  "versionCode": 64,
-  "versionName": "1.0.63",
-  "notes": "Scheda cliente compatta: indirizzo senza ripetizioni, Intervento e Appuntamento principali, Aggiungi luogo accanto al titolo. Naviga e Modifica luogo; altre operazioni nella modifica. Riferimenti visibili solo se compilati. Storico unico con filtro luogo.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.63.apk",
-  "sha256": "3eeb19695d005f36cd15e81c38defbdc75f5844239ef31184ce55d20b71e2d6e"
+  "versionCode": 65,
+  "versionName": "1.0.64",
+  "notes": "Eliminati i doppioni nel menu Modifica: Dati e contatti raccoglie nome, telefoni, riferimenti e note in una schermata. Restano Prezzi concordati ed Elimina cliente.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.64.apk",
+  "sha256": "539f55ed457eddf4aa8e8ba7dca22e5f8c82e0f79b6d3a57c3e9dd224e2d11bf"
 }
