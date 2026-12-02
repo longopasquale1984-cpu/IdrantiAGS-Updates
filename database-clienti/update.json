@@ -1,7 +1,7 @@
 {
-  "versionCode": 72,
-  "versionName": "1.0.71",
-  "notes": "Collegamento appuntamenti e interventi: chiusura anche da + Intervento e scheda cliente. Scelta se più appuntamenti compatibili. Pulsante Collega intervento per chiudere appuntamenti con lavoro già nello storico, senza duplicare importi o interventi.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.71.apk",
-  "sha256": "28955fbe6eb96c9be72aa4e71d045469e8575a99b946c66106be3298e63a9a88"
+  "versionCode": 73,
+  "versionName": "1.0.72",
+  "notes": "Mappa Oggi: include tutti gli interventi completati, anche senza appuntamento, nei punti e nel percorso. Finanze nascoste all’apertura: tre tocchi rapidi mostrano i dati; uscendo o passando in secondo piano si nascondono di nuovo.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.72.apk",
+  "sha256": "b9d0eab9b1a81cca64564e6ee18354b73e4dce4335c59ac20bb01b44b8b98948"
 }
