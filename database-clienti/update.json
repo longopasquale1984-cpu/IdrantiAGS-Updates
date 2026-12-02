@@ -1,7 +1,7 @@
 {
-  "versionCode": 71,
-  "versionName": "1.0.70",
-  "notes": "Scorrimento libero con cursore nel campo. Il campo viene portato in vista solo con tastiera aperta al cambio campo o apertura; eliminato ricentramento continuo.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.70.apk",
-  "sha256": "dcddb0da5e79f0fc302fb7447e1ff5f31a0f8626595f45f55575f15d4774d61c"
+  "versionCode": 72,
+  "versionName": "1.0.71",
+  "notes": "Collegamento appuntamenti e interventi: chiusura anche da + Intervento e scheda cliente. Scelta se più appuntamenti compatibili. Pulsante Collega intervento per chiudere appuntamenti con lavoro già nello storico, senza duplicare importi o interventi.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.71.apk",
+  "sha256": "28955fbe6eb96c9be72aa4e71d045469e8575a99b946c66106be3298e63a9a88"
 }
