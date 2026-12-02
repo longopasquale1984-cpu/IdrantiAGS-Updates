@@ -1,7 +1,7 @@
 {
-  "versionCode": 80,
-  "versionName": "4.0.58",
+  "versionCode": 81,
+  "versionName": "4.0.59",
   "mandatory": false,
-  "notes": "Novità versione 4.0.58:\n• Home con sei pulsanti, Mappa in alto e Naviga e WhatsApp centrati.\n• Esci chiude subito l’app senza conferma e rimuove la schermata dalle app recenti.\n\n• Schermata di caricamento ridotta a 5 secondi, dissolvenza inclusa.",
-  "apkUrl": "https://github.com/longopasquale1984-cpu/IdrantiAGS-Updates/releases/download/v4.0.58/IdrantiAGS-4.0.58.apk"
+  "notes": "Novità versione 4.0.59:\n• Corretto il riquadro dell’id­rante selezionato: Naviga e WhatsApp restano accessibili.\n• Uniformata la grafica del pulsante Esci.",
+  "apkUrl": "https://github.com/longopasquale1984-cpu/IdrantiAGS-Updates/releases/download/v4.0.59/IdrantiAGS-4.0.59.apk"
 }
