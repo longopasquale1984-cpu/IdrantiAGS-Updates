@@ -1,7 +1,7 @@
 {
-  "versionCode": 70,
-  "versionName": "1.0.69",
-  "notes": "Campo di scrittura mantenuto visibile sopra la tastiera, anche durante l’apertura e negli ultimi campi della pagina.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.69.apk",
-  "sha256": "4c6d1eeba9a0c82c8915a9a86367563812a1518bc89df5c01871793bbccf3f74"
+  "versionCode": 71,
+  "versionName": "1.0.70",
+  "notes": "Scorrimento libero con cursore nel campo. Il campo viene portato in vista solo con tastiera aperta al cambio campo o apertura; eliminato ricentramento continuo.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.70.apk",
+  "sha256": "dcddb0da5e79f0fc302fb7447e1ff5f31a0f8626595f45f55575f15d4774d61c"
 }
