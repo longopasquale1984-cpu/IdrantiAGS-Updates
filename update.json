@@ -1,7 +1,7 @@
 {
-  "versionCode": 77,
-  "versionName": "4.0.55",
+  "versionCode": 80,
+  "versionName": "4.0.58",
   "mandatory": false,
-  "notes": "Novità versione 4.0.55:\n• Consentita la sovrapposizione degli elementi nella personalizzazione della home.\n• Mantenuti i limiti dello schermo e le zone vietate.",
-  "apkUrl": "https://github.com/longopasquale1984-cpu/IdrantiAGS-Updates/releases/download/v4.0.55/IdrantiAGS-4.0.55.apk"
+  "notes": "Novità versione 4.0.58:\n• Home con sei pulsanti, Mappa in alto e Naviga e WhatsApp centrati.\n• Esci chiude subito l’app senza conferma e rimuove la schermata dalle app recenti.\n\n• Schermata di caricamento ridotta a 5 secondi, dissolvenza inclusa.",
+  "apkUrl": "https://github.com/longopasquale1984-cpu/IdrantiAGS-Updates/releases/download/v4.0.58/IdrantiAGS-4.0.58.apk"
 }
