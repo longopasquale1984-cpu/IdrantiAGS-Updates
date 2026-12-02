@@ -1,7 +1,7 @@
 {
-  "versionCode": 74,
-  "versionName": "1.0.73",
-  "notes": "Mappa semplificata: eliminati percorso, chilometri e numeri. Sui punti restano solo ✓ Completato e ○ Da completare.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.73.apk",
-  "sha256": "1d08f6e77c553b2a2e12b2367b09c621a6f17b57ca5c08a3d057449082be5063"
+  "versionCode": 75,
+  "versionName": "1.0.74",
+  "notes": "Campi visibili sopra la tastiera: barra di navigazione inferiore nascosta durante la digitazione e ripristinata alla chiusura. Corretto lo spazio visibile anche per telefono e tastiera numerica, mantenendo libero lo scorrimento.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.74.apk",
+  "sha256": "88debe19bcc657bba6566a1e4ec79b99724a8e9eb463dd7d4b3427f470f5795c"
 }
