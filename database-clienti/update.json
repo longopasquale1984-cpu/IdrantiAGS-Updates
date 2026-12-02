@@ -1,7 +1,7 @@
 {
-  "versionCode": 68,
-  "versionName": "1.0.67",
-  "notes": "Schermata intervento compatta e una sola freccia indietro. In tutti i campi: primo tocco seleziona il contenuto, secondo tocco permette di modificare il testo. Inclusi note, importi e quantità.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.67.apk",
-  "sha256": "68749e53d3b460fe4d8cb97c638afdba3565d77d5d14e87222400c2d0dadc5d4"
+  "versionCode": 69,
+  "versionName": "1.0.68",
+  "notes": "Campi visibili durante la scrittura. Solo pulsante Manuale per saldo/acconto. Totale e residuo aggiornati con le lavorazioni. Nuova icona canaljet per Spurgo. Controllo aggiornamenti separato dalle mappe con risposta immediata.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.68.apk",
+  "sha256": "7f0f0fea5a1b62dce36db12419054f1b3a2a79bc3643536fdd255b377e7ac82b"
 }
