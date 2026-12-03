@@ -1,8 +1,8 @@
 {
-  "versionCode": 79,
-  "versionName": "1.0.78",
-  "publishedAt": "2026-12-03T12:47:43.689884+00:00",
-  "notes": "Doppioni più precisi: confronto di nomi, telefoni completi, recapiti e tutti gli indirizzi (via, civico, comune). Probabili doppioni e casi da verificare con motivazioni. Controllo anche durante inserimento cliente. Nessuna fusione o eliminazione automatica.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.78.apk",
-  "sha256": "5e7928078c9f9cff8e9ca43579fe3f6b3da016533f807f43ea28a8109c091f6f"
+  "versionCode": 80,
+  "versionName": "1.0.79",
+  "publishedAt": "2026-12-03T12:58:37.471664+00:00",
+  "notes": "Doppioni: scegli la scheda da tenere e unisci i dati eliminando l’altra. Clienti diversi: esclusione permanente e reversibile dalle verifiche.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.79.apk",
+  "sha256": "d3bf82488b3c35151863d80d299988bd7c19d059d93159680e7ce2d9c13c1b9d"
 }
