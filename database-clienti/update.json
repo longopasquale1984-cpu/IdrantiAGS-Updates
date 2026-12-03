@@ -1,8 +1,8 @@
 {
-  "versionCode": 78,
-  "versionName": "1.0.77",
-  "publishedAt": "2026-12-03T12:23:53.501595+00:00",
-  "notes": "Ripristinata la grafica precedente alla 1.0.76. Conservate tutte le funzioni e le correzioni della 1.0.75; dati invariati.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.77.apk",
-  "sha256": "a412f56947bcf58e441f825b59d9f6c5fa4e008ddaad3d238fdfd2205472258e"
+  "versionCode": 79,
+  "versionName": "1.0.78",
+  "publishedAt": "2026-12-03T12:47:43.689884+00:00",
+  "notes": "Doppioni più precisi: confronto di nomi, telefoni completi, recapiti e tutti gli indirizzi (via, civico, comune). Probabili doppioni e casi da verificare con motivazioni. Controllo anche durante inserimento cliente. Nessuna fusione o eliminazione automatica.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.78.apk",
+  "sha256": "5e7928078c9f9cff8e9ca43579fe3f6b3da016533f807f43ea28a8109c091f6f"
 }
