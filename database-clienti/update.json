@@ -1,8 +1,8 @@
 {
-  "versionCode": 80,
-  "versionName": "1.0.79",
-  "publishedAt": "2026-12-03T12:58:37.471664+00:00",
-  "notes": "Doppioni: scegli la scheda da tenere e unisci i dati eliminando l’altra. Clienti diversi: esclusione permanente e reversibile dalle verifiche.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.79.apk",
-  "sha256": "d3bf82488b3c35151863d80d299988bd7c19d059d93159680e7ce2d9c13c1b9d"
+  "versionCode": 81,
+  "versionName": "1.0.80",
+  "publishedAt": "2026-12-03T21:15:56.740692+00:00",
+  "notes": "Sincronizzazione automatica archivio e foto fra dispositivi, senza account o codici. Modifiche offline unite al ritorno della connessione; stato e verifiche in Impostazioni.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.80.apk",
+  "sha256": "0d517fc8a6ff1a83a5a8976829fe732f7705ee97b99b73bb42d9ded8d10ed14b"
 }
