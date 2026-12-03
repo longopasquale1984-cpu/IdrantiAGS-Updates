@@ -1,8 +1,8 @@
 {
-  "versionCode": 82,
-  "versionName": "1.0.81",
-  "publishedAt": "2026-12-03T21:19:08.678713+00:00",
-  "notes": "Sincronizzazione automatica archivio e foto fra dispositivi, senza account o codici. Modifiche offline unite al ritorno della connessione; stato e verifiche in Impostazioni.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.81.apk",
-  "sha256": "69163c0eb143d5540cefe71a22fede28dc0556cc8260105bde02e49755db30c7"
+  "versionCode": 83,
+  "versionName": "1.0.82",
+  "publishedAt": "2026-12-03T21:50:51.072587+00:00",
+  "notes": "Prezzo concordato ben visibile in Oggi; modifica unica di cliente e luoghi; pulsanti Intervento, Appuntamento, Naviga e Aggiungi luogo.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.82.apk",
+  "sha256": "f09bdc8bfee2b0065d1019b7d2262e4c13451253d088cd7042399264c786c00d"
 }
