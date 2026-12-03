@@ -1,8 +1,8 @@
 {
-  "versionCode": 76,
-  "versionName": "1.0.75",
-  "publishedAt": "2026-12-02T22:44:03.119250+00:00",
-  "notes": "Controllo aggiornamenti con verifica aggiuntiva contro risposte vecchie del canale. Numero versione reale nelle Impostazioni. Inclusa correzione campi sopra tastiera della 1.0.74.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.75.apk",
-  "sha256": "9f9952b521b354033ac4f356e1f1a4f30854750d03f138a625bb869bb36be601"
+  "versionCode": 77,
+  "versionName": "1.0.76",
+  "publishedAt": "2026-12-03T12:17:43.898662+00:00",
+  "notes": "Nuova grafica Cristallo colorato: sfondo azzurro chiaro, schede luminose, bordi metallici, pulsanti colorati in rilievo e icone coordinate. Nuovo tema predefinito su tutte le sezioni; gli altri temi restano disponibili. Funzioni e archivio conservati.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.76.apk",
+  "sha256": "4d37ad310bf648cfcc833eb4fa4c572696d3342f6d66899fd6ad664d5ac8223c"
 }
