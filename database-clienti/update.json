@@ -1,8 +1,8 @@
 {
-  "versionCode": 77,
-  "versionName": "1.0.76",
-  "publishedAt": "2026-12-03T12:17:43.898662+00:00",
-  "notes": "Nuova grafica Cristallo colorato: sfondo azzurro chiaro, schede luminose, bordi metallici, pulsanti colorati in rilievo e icone coordinate. Nuovo tema predefinito su tutte le sezioni; gli altri temi restano disponibili. Funzioni e archivio conservati.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.76.apk",
-  "sha256": "4d37ad310bf648cfcc833eb4fa4c572696d3342f6d66899fd6ad664d5ac8223c"
+  "versionCode": 78,
+  "versionName": "1.0.77",
+  "publishedAt": "2026-12-03T12:23:53.501595+00:00",
+  "notes": "Ripristinata la grafica precedente alla 1.0.76. Conservate tutte le funzioni e le correzioni della 1.0.75; dati invariati.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.77.apk",
+  "sha256": "a412f56947bcf58e441f825b59d9f6c5fa4e008ddaad3d238fdfd2205472258e"
 }
