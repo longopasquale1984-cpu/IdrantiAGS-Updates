@@ -1,8 +1,8 @@
 {
-  "versionCode": 83,
-  "versionName": "1.0.82",
-  "publishedAt": "2026-12-03T21:50:51.072587+00:00",
-  "notes": "Prezzo concordato ben visibile in Oggi; modifica unica di cliente e luoghi; pulsanti Intervento, Appuntamento, Naviga e Aggiungi luogo.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.82.apk",
-  "sha256": "f09bdc8bfee2b0065d1019b7d2262e4c13451253d088cd7042399264c786c00d"
+  "versionCode": 85,
+  "versionName": "1.0.84",
+  "publishedAt": "2026-12-04T08:07:33.540945+00:00",
+  "notes": "Doppioni: elimina solo la scheda scelta senza copiare dati nel cliente rimasto. Nello storico aggiorna i riferimenti anagrafici mancanti o diversi, conservando lavorazioni, importi e pagamenti.",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.84.apk",
+  "sha256": "a821e666b4b099616d5abc5aa597c92e2546783e99e8217558e32b614e1f0f7c"
 }
