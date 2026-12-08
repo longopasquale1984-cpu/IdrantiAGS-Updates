@@ -41,6 +41,24 @@ jobs:
           printf '%s' "$KEYSTORE" | base64 --decode > "$CLIENTI_KEYSTORE"
           chmod 600 "$CLIENTI_KEYSTORE"
           cd "$RUNNER_TEMP/source/DatabaseClienti"
+          python3 - <<'PY'
+          from pathlib import Path
+          for name in ('app.js','app-classic.js'):
+              p=Path('assets')/name
+              s=p.read_text()
+              old='<p class="day-title">${longDate(historyDay)} ${historyDay.slice(0,4)} · ${new Set(db.jobs.filter(j=>j.status===\'done\'&&j.date===historyDay&&(!selected||j.place===selected)).map(j=>j.client)).size} clienti</p>'
+              new='<div class="history-day-summary" style="padding:8px 0;font-weight:600"><div>${longDate(historyDay)} ${historyDay.slice(0,4)}</div><div style="font-size:13px">${new Set(db.jobs.filter(j=>j.status===\'done\'&&j.date===historyDay&&(!selected||j.place===selected)).map(j=>j.client)).size} clienti · ${db.jobs.filter(j=>j.status===\'done\'&&j.date===historyDay&&(!selected||j.place===selected)).length} interventi</div></div>'
+              assert s.count(old)==1, name
+              p.write_text(s.replace(old,new))
+          p=Path('AndroidManifest.xml')
+          s=p.read_text()
+          assert 'android:versionCode="87"' in s
+          p.write_text(s.replace('android:versionCode="87"','android:versionCode="88"').replace('android:versionName="1.0.86"','android:versionName="1.0.87"'))
+          p=Path('build.sh')
+          p.write_text(p.read_text().replace('Database_Clienti_1.0.86.apk','Database_Clienti_1.0.87.apk'))
+          PY
+          node --check assets/app.js
+          node --check assets/app-classic.js
           bash build.sh
           mkdir -p "$GITHUB_WORKSPACE/database-clienti"
           cp release/*.apk "$GITHUB_WORKSPACE/database-clienti/"
