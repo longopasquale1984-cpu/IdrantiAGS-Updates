@@ -1,8 +1,8 @@
 {
-  "versionCode": 85,
-  "versionName": "1.0.84",
-  "publishedAt": "2026-12-04T08:07:33.540945+00:00",
-  "notes": "Doppioni: elimina solo la scheda scelta senza copiare dati nel cliente rimasto. Nello storico aggiorna i riferimenti anagrafici mancanti o diversi, conservando lavorazioni, importi e pagamenti.",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.84.apk",
-  "sha256": "a821e666b4b099616d5abc5aa597c92e2546783e99e8217558e32b614e1f0f7c"
+  "versionCode": 87,
+  "versionName": "1.0.86",
+  "publishedAt": "2026-12-08T22:13:21.061500+00:00",
+  "notes": "Aggiornamento Database Clienti 1.0.86",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.86.apk",
+  "sha256": "bf65bacdd46405cc19c87505178b08822e7be8f5a4c91256cb31989d3927a48e"
 }
