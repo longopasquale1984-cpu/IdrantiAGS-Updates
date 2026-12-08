@@ -1,0 +1,24 @@
+name: Database Clienti - verifica firma
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/database-clienti-signing-check.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify signing secrets
+        env:
+          KEYSTORE: ${{ secrets.DATABASE_CLIENTI_KEYSTORE }}
+          STORE_PASSWORD: ${{ secrets.DATABASE_CLIENTI_KEYSTORE_PASSWORD }}
+        run: |
+          set -eu
+          test -n "$KEYSTORE"
+          test -n "$STORE_PASSWORD"
+          trap 'rm -f "$RUNNER_TEMP/databaseclienti.jks"' EXIT
+          printf '%s' "$KEYSTORE" | base64 --decode > "$RUNNER_TEMP/databaseclienti.jks"
+          keytool -list -keystore "$RUNNER_TEMP/databaseclienti.jks" -storepass:env STORE_PASSWORD >/dev/null
+          echo 'Signing keystore verified'
