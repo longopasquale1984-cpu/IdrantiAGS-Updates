@@ -96,11 +96,11 @@ jobs:
           p=Path('AndroidManifest.xml')
           s=p.read_text()
           import re
-          s=re.sub(r'android:versionCode="\d+"','android:versionCode="90"',s)
-          s=re.sub(r'android:versionName="[^"]+"','android:versionName="1.0.89"',s)
+          s=re.sub(r'android:versionCode="\d+"','android:versionCode="91"',s)
+          s=re.sub(r'android:versionName="[^"]+"','android:versionName="1.0.90"',s)
           p.write_text(s)
           p=Path('build.sh')
-          p.write_text(re.sub(r'Database_Clienti_1\.0\.\d+\.apk','Database_Clienti_1.0.89.apk',p.read_text()))
+          p.write_text(re.sub(r'Database_Clienti_1\.0\.\d+\.apk','Database_Clienti_1.0.90.apk',p.read_text()))
           PY
           python3 - <<'PY'
           from pathlib import Path
@@ -123,6 +123,27 @@ jobs:
               s=s.replace("address:[value('placeAddress'+s),value('placeNumber'+s)].filter(Boolean).join(' '),number:value('placeNumber'+s),city:","address:value('placeAddress'+s),city:")
               s=s.replace("data-quick-gps='+index+'>Usa posizione attuale","data-quick-gps='+index+'>Posizione attuale")
               p.write_text(s)
+          PY
+          node --check assets/app.js
+          node --check assets/app-classic.js
+          python3 - <<'PY'
+          from pathlib import Path
+          for name in ('app.js','app-classic.js'):
+              p=Path('assets')/name
+              s=p.read_text()
+              marker='// Reveal fields on keyboard/focus changes; never fight manual page scrolling.'
+              assert s.count(marker)==1, name
+              fix="""(function installSingleTapActions(){
+           document.addEventListener('mousedown',ev=>{
+            const active=document.activeElement;
+            const button=ev.target.closest?.('button');
+            if(ev.button!==0||!button||button.disabled||!active?.matches?.('input,textarea'))return;
+            if(active.matches('input[type=checkbox],input[type=radio],input[type=hidden]'))return;
+            ev.preventDefault();
+           },true);
+          })();
+          """
+              p.write_text(s.replace(marker,fix+'\n'+marker))
           PY
           node --check assets/app.js
           node --check assets/app-classic.js
