@@ -96,12 +96,36 @@ jobs:
           p=Path('AndroidManifest.xml')
           s=p.read_text()
           import re
-          s=re.sub(r'android:versionCode="\d+"','android:versionCode="89"',s)
-          s=re.sub(r'android:versionName="[^"]+"','android:versionName="1.0.88"',s)
+          s=re.sub(r'android:versionCode="\d+"','android:versionCode="90"',s)
+          s=re.sub(r'android:versionName="[^"]+"','android:versionName="1.0.89"',s)
           p.write_text(s)
           p=Path('build.sh')
-          p.write_text(re.sub(r'Database_Clienti_1\.0\.\d+\.apk','Database_Clienti_1.0.88.apk',p.read_text()))
+          p.write_text(re.sub(r'Database_Clienti_1\.0\.\d+\.apk','Database_Clienti_1.0.89.apk',p.read_text()))
           PY
+          python3 - <<'PY'
+          from pathlib import Path
+          for name in ('app.js','app-classic.js'):
+              p=Path('assets')/name
+              s=p.read_text()
+              s=s.replace('<span>Manuale</span>','<span>Contanti</span>')
+              start=s.index('function paymentForm(')
+              end=s.index('\n',start)
+              old=s[start:end]
+              new=old.replace("method='Contanti'","method='Contanti',quick=false")
+              new=new.replace("(full?'<p>Registra", "(quick?moneyField('Importo ricevuto €','amount',null,true):(full?'<p>Registra")
+              new=new.replace("defaultPaymentDate,'date',false),()=>", "defaultPaymentDate,'date',false)),()=>")
+              new=new.replace("purpose=full?'saldo':val('purpose')","purpose=full||quick?'saldo':val('purpose')")
+              new=new.replace("method:val('method'),date:val('date')||defaultPaymentDate,dateExplicit:!!val('date')&&(paymentDateTouched||val('date')!==defaultPaymentDate)","method:quick?method:val('method'),date:quick?defaultPaymentDate:val('date')||defaultPaymentDate,dateExplicit:!quick&&!!val('date')&&(paymentDateTouched||val('date')!==defaultPaymentDate)")
+              assert new!=old and 'quick?method' in new
+              s=s[:start]+new+s[end:]
+              s=s.replace("paymentForm(undefined,false,id||'Contanti')","paymentForm(undefined,false,id||'Contanti',true)")
+              s=s.replace("input('Via','placeAddress'+suffix,(p.number&&p.address.endsWith(' '+p.number)?p.address.slice(0,-p.number.length-1):p.address),'text',false,'list=quickStreets'+index)+input('Civico','placeNumber'+suffix,p.number||'','text',false,'inputmode=decimal')","input('Via e numero civico','placeAddress'+suffix,p.address,'text',false,'list=quickStreets'+index)")
+              s=s.replace("address:[value('placeAddress'+s),value('placeNumber'+s)].filter(Boolean).join(' '),number:value('placeNumber'+s),city:","address:value('placeAddress'+s),city:")
+              s=s.replace("data-quick-gps='+index+'>Usa posizione attuale","data-quick-gps='+index+'>Posizione attuale")
+              p.write_text(s)
+          PY
+          node --check assets/app.js
+          node --check assets/app-classic.js
           bash build.sh
           mkdir -p "$GITHUB_WORKSPACE/database-clienti"
           cp release/*.apk "$GITHUB_WORKSPACE/database-clienti/"
