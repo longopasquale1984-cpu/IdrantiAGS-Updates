@@ -59,6 +59,49 @@ jobs:
           PY
           node --check assets/app.js
           node --check assets/app-classic.js
+          python3 - <<'PY'
+          from pathlib import Path
+          for name in ('app.js','app-classic.js'):
+              p=Path('assets')/name
+              s=p.read_text()
+              s=s.replace("input('Nome cliente / azienda','name',d.name,'text',true)","input('Nome cliente / azienda','name',d.name)")
+              s=s.replace("if(!d.name)throw Error('Inserisci il nome del cliente o un riferimento');","")
+              s=s.replace("if(!d.existing&&dup.length&&!d.separate){showSheetDuplicates();throw Error('Scegli la scheda esistente oppure conferma che è un cliente diverso. I dati rimangono compilati.');}","")
+              s=s.replace("input('Via e numero civico','placeAddress'+suffix,p.address)+input('Comune','placeCity'+suffix,p.city)","input('Comune','placeCity'+suffix,p.city,'text',false,'list=quickCities')+input('Via','placeAddress'+suffix,p.address,'text',false,'list=quickStreets'+index)+input('Civico','placeNumber'+suffix,p.number||'','text',false,'inputmode=decimal')+'<datalist id=quickStreets'+index+'></datalist><button type=button data-quick-gps='+index+'>Usa posizione attuale</button>'")
+              s=s.replace("address:value('placeAddress'+s),city:","address:[value('placeAddress'+s),value('placeNumber'+s)].filter(Boolean).join(' '),number:value('placeNumber'+s),city:")
+              s=s.replace("p.address,'text',false,'list=quickStreets'","(p.number&&p.address.endsWith(' '+p.number)?p.address.slice(0,-p.number.length-1):p.address),'text',false,'list=quickStreets'")
+              s=s.replace("const callback=d.onSaved;clientDraft=null","const callback=d.onSaved;clientDraft=null")
+              s += '''
+          ;(()=>{
+          const baseBind=bindClientSheet;
+          bindClientSheet=function(){
+            baseBind();
+            const f=document.querySelector('#newClientForm');
+            if(!f)return;
+            const cities=document.createElement('datalist');cities.id='quickCities';f.append(cities);
+            const fill=(el,values)=>{if(!el)return;const counts=new Map();for(const v of values.filter(Boolean))counts.set(v,(counts.get(v)||0)+1);el.replaceChildren(...[...counts.keys()].sort((a,b)=>counts.get(b)-counts.get(a)||a.localeCompare(b)).map(v=>{const o=document.createElement('option');o.value=v;return o;}));};
+            const refresh=()=>{fill(cities,db.places.filter(p=>!p.deleted).map(p=>p.city));f.querySelectorAll('[data-sheet-place]').forEach((row,i)=>{const city=row.querySelector('[name^=placeCity]').value;fill(row.querySelector('datalist'),db.places.filter(p=>!p.deleted&&M.norm(p.city)===M.norm(city)).map(p=>(p.address||'').replace(/\\s+\\d+[a-zA-Z/]*$/,'')));});};
+            refresh();f.addEventListener('input',refresh);
+            const b=document.createElement('button');b.type='button';b.textContent='Salva e registra intervento';f.querySelector('.row.actions').append(b);b.onclick=()=>{if(!clientDraft.onSaved)clientDraft.onSaved=(c,p)=>startJob(c,p);saveClientSheet();};
+            f.addEventListener('click',ev=>{const b=ev.target.closest('[data-quick-gps]');if(b&&native)Native.capturePlace('quick-draft-'+b.dataset.quickGps);});
+            let timer;f.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>{if(screen==='clientnew'&&clientDraft)saveRecovery();},400);});
+          };
+          const oldLocation=window.placeLocation;
+          window.placeLocation=function(o){if(!String(o.id||'').startsWith('quick-draft-'))return oldLocation(o);if(!clientDraft)return;captureClientSheet();const i=Number(o.id.split('-').pop()),p=clientDraft.places[i];if(!p)return;p.lat=o.lat;p.lon=o.lon;p._mapPoint={lat:o.lat,lon:o.lon,token:'quick-draft-'+i};Native.reverseMapPoint(JSON.stringify(p._mapPoint));};
+          const oldAddress=window.mapPointAddress;
+          window.mapPointAddress=function(o){if(!String(o.token||'').startsWith('quick-draft-'))return oldAddress(o);if(!clientDraft)return;const i=Number(o.token.split('-').pop()),p=clientDraft.places[i];if(!p)return;if(!o.error){p.address=o.address||p.address;p.city=o.city||p.city;p.number='';}render();saveRecovery();};
+          })();
+          '''
+              p.write_text(s)
+          p=Path('AndroidManifest.xml')
+          s=p.read_text()
+          import re
+          s=re.sub(r'android:versionCode="\d+"','android:versionCode="89"',s)
+          s=re.sub(r'android:versionName="[^"]+"','android:versionName="1.0.88"',s)
+          p.write_text(s)
+          p=Path('build.sh')
+          p.write_text(re.sub(r'Database_Clienti_1\.0\.\d+\.apk','Database_Clienti_1.0.88.apk',p.read_text()))
+          PY
           bash build.sh
           mkdir -p "$GITHUB_WORKSPACE/database-clienti"
           cp release/*.apk "$GITHUB_WORKSPACE/database-clienti/"
