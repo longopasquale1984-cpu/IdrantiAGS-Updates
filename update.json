@@ -1,7 +1,7 @@
 {
-  "versionCode": 83,
-  "versionName": "4.0.61",
+  "versionCode": 84,
+  "versionName": "4.0.62",
   "mandatory": false,
-  "notes": "Novità versione 4.0.61:\n• Mini-mappa allineata ai pulsanti della home. Tocca il riquadro per alternare stradale e satellite.\n• Gli idranti registrati sono visibili sulla mini-mappa. Con il GPS attivo vengono inquadrati la tua posizione e i tre idranti più vicini.",
-  "apkUrl": "https://github.com/longopasquale1984-cpu/IdrantiAGS-Updates/releases/download/v4.0.61/IdrantiAGS-4.0.61.apk"
+  "notes": "Novità versione 4.0.62:\n• Mini-mappa centrata sulla tua posizione con zoom ravvicinato. Il punto GPS blu con bordo bianco resta in primo piano anche sopra gli idranti.",
+  "apkUrl": "https://github.com/longopasquale1984-cpu/IdrantiAGS-Updates/releases/download/v4.0.62/IdrantiAGS-4.0.62.apk"
 }
