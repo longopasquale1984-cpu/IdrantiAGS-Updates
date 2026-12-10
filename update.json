@@ -1,7 +1,7 @@
 {
-  "versionCode": 81,
-  "versionName": "4.0.59",
+  "versionCode": 82,
+  "versionName": "4.0.60",
   "mandatory": false,
-  "notes": "Novità versione 4.0.59:\n• Corretto il riquadro dell’id­rante selezionato: Naviga e WhatsApp restano accessibili.\n• Uniformata la grafica del pulsante Esci.",
-  "apkUrl": "https://github.com/longopasquale1984-cpu/IdrantiAGS-Updates/releases/download/v4.0.59/IdrantiAGS-4.0.59.apk"
+  "notes": "Novità versione 4.0.60:\n• Elenco referenti condiviso tra gli operatori. Aggiunte, modifiche ed eliminazioni si sincronizzano automaticamente.\n• I referenti già salvati vengono importati. Le modifiche offline vengono inviate al ritorno della connessione.\n• Primo accesso con nome e cognome definitivi per dispositivo. Nel Manuale, il Registro modifiche mostra autore e data per idranti e referenti.\n• Naviga e WhatsApp sulla sinistra, con una mini-mappa GPS in tempo reale accanto a WhatsApp.",
+  "apkUrl": "https://github.com/longopasquale1984-cpu/IdrantiAGS-Updates/releases/download/v4.0.60/IdrantiAGS-4.0.60.apk"
 }
