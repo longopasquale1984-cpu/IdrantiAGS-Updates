@@ -1,7 +1,7 @@
 {
-  "versionCode": 82,
-  "versionName": "4.0.60",
+  "versionCode": 83,
+  "versionName": "4.0.61",
   "mandatory": false,
-  "notes": "Novità versione 4.0.60:\n• Elenco referenti condiviso tra gli operatori. Aggiunte, modifiche ed eliminazioni si sincronizzano automaticamente.\n• I referenti già salvati vengono importati. Le modifiche offline vengono inviate al ritorno della connessione.\n• Primo accesso con nome e cognome definitivi per dispositivo. Nel Manuale, il Registro modifiche mostra autore e data per idranti e referenti.\n• Naviga e WhatsApp sulla sinistra, con una mini-mappa GPS in tempo reale accanto a WhatsApp.",
-  "apkUrl": "https://github.com/longopasquale1984-cpu/IdrantiAGS-Updates/releases/download/v4.0.60/IdrantiAGS-4.0.60.apk"
+  "notes": "Novità versione 4.0.61:\n• Mini-mappa allineata ai pulsanti della home. Tocca il riquadro per alternare stradale e satellite.\n• Gli idranti registrati sono visibili sulla mini-mappa. Con il GPS attivo vengono inquadrati la tua posizione e i tre idranti più vicini.",
+  "apkUrl": "https://github.com/longopasquale1984-cpu/IdrantiAGS-Updates/releases/download/v4.0.61/IdrantiAGS-4.0.61.apk"
 }
