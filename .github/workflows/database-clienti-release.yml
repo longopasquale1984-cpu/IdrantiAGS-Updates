@@ -96,11 +96,11 @@ jobs:
           p=Path('AndroidManifest.xml')
           s=p.read_text()
           import re
-          s=re.sub(r'android:versionCode="\d+"','android:versionCode="91"',s)
-          s=re.sub(r'android:versionName="[^"]+"','android:versionName="1.0.90"',s)
+          s=re.sub(r'android:versionCode="\d+"','android:versionCode="92"',s)
+          s=re.sub(r'android:versionName="[^"]+"','android:versionName="1.0.91"',s)
           p.write_text(s)
           p=Path('build.sh')
-          p.write_text(re.sub(r'Database_Clienti_1\.0\.\d+\.apk','Database_Clienti_1.0.90.apk',p.read_text()))
+          p.write_text(re.sub(r'Database_Clienti_1\.0\.\d+\.apk','Database_Clienti_1.0.91.apk',p.read_text()))
           PY
           python3 - <<'PY'
           from pathlib import Path
@@ -144,6 +144,123 @@ jobs:
           })();
           """
               p.write_text(s.replace(marker,fix+'\n'+marker))
+          PY
+          node --check assets/app.js
+          node --check assets/app-classic.js
+          python3 - <<'PY'
+          from pathlib import Path
+          import base64
+          js=r'''
+          ;(()=>{
+          const newTypes=[['fuel','Distributore','#e7b64b'],['redcross','Croce Rossa','#d94f4f'],['health','Struttura sanitaria','#52a6ac']];
+          for(const t of newTypes)if(!TYPE_DEFS.some(x=>x[0]===t[0]))TYPE_DEFS.splice(TYPE_DEFS.length-1,0,t);
+          const oldTypeSvg=typeSvg;
+          typeSvg=function(type,size=28){
+           const t=newTypes.find(x=>x[0]===type);if(!t)return oldTypeSvg(type,size);
+           const shape=type==='fuel'?'<rect x="4" y="3" width="12" height="19" rx="2" fill="#e7b64b"/><rect x="6" y="5" width="8" height="6" rx="1" fill="#e6f4f5"/><path d="M16 12h2v7q0 3 3 2V9l-3-4" fill="none" stroke="#43565c" stroke-width="2"/>':'<rect x="2" y="3" width="20" height="19" rx="3" fill="#eef5f3"/><path d="M9 6h6v5h5v6h-5v5H9v-5H4v-6h5z" fill="'+t[2]+'"/>';
+           return '<svg class="type-icon" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" aria-hidden="true">'+shape+'</svg>';
+          };
+          const oldWorkArt=workArt;
+          workArt=function(name){return /sopralluog/.test(M.norm(name))?'<img src="sopralluogo-3d.png" class="sopralluogo-art191" width="32" height="32" alt="" aria-hidden="true">':oldWorkArt(name);};
+          function dial191(phone){const a=document.createElement('a');a.className='today-phone191';a.href='tel:'+encodeURIComponent(phone);a.dataset.dial191=phone;a.textContent=phone;return a;}
+          function todayContacts191(box,c,p,head){
+           if(!head)return;
+           head.classList.add('today-name191');
+           if(c?.phone)head.append(' ',dial191(c.phone));
+           const refs=[...(c?.contacts||[]),...(p?.contactRefs||[]).map(r=>{const x=contactRecord(r.contactId);return x?{...x,role:r.role}:null;}).filter(Boolean)];
+           const seen=new Set([M.norm(c?.phone||'')]);let anchor=head;
+           for(const x of refs){if(!x.phone||seen.has(M.norm(x.phone)))continue;seen.add(M.norm(x.phone));
+            const line=document.createElement('div');line.className='today-ref191';line.textContent=(x.name&&x.name!=='Referente'?'Referente: '+x.name:'Referente')+' · ';line.append(dial191(x.phone));anchor.after(line);anchor=line;
+           }
+           for(const b of box.querySelectorAll('button'))if(b.dataset.action==='call'||b.textContent.trim()==='Chiama')b.remove();
+          }
+          const oldAppointment=appointmentCard;
+          appointmentCard=function(a,next){const html=oldAppointment(a,next);if(screen!=='today')return html;const box=document.createElement('div');box.innerHTML=html;todayContacts191(box,by('clients',a.client),by('places',a.place),box.querySelector('h3'));return box.innerHTML;};
+          const oldJob=jobCard;
+          jobCard=function(j){const html=oldJob(j);if(screen!=='today')return html;const box=document.createElement('div');box.innerHTML=html;todayContacts191(box,by('clients',j.client),by('places',j.place),box.querySelector('.history-job>.row>b'));return box.innerHTML;};
+          const oldToday=todayHTML;
+          todayHTML=function(){const box=document.createElement('div');box.innerHTML=oldToday();for(const b of box.querySelectorAll('[data-action="draft"]')){const j=by('jobs',b.dataset.id),card=b.closest('.card');if(j&&card)todayContacts191(card,by('clients',j.client),by('places',j.place),card.querySelector('b'));}return box.innerHTML;};
+          const oldTypeFields=typeFields;
+          typeFields=function(...args){return oldTypeFields(...args).replace('Tipologia del luogo','Tipologia luogo');};
+          function quickTypes191(){const counts=new Map();for(const p of db.places||[])if(!p.deleted&&p.category)counts.set(p.category,(counts.get(p.category)||0)+1);const fallback=['home','condo','factory','site'];return TYPE_DEFS.filter(t=>t[0]!=='unspecified').sort((a,b)=>(counts.get(b[0])||0)-(counts.get(a[0])||0)||(fallback.indexOf(a[0])<0?99:fallback.indexOf(a[0]))-(fallback.indexOf(b[0])<0?99:fallback.indexOf(b[0]))||a[1].localeCompare(b[1])).slice(0,4);}
+          function rename191(label,text){if(label?.firstChild?.nodeType===3)label.firstChild.nodeValue=text;}
+          const oldPlace=sheetPlaceHTML;
+          sheetPlaceHTML=function(p,index){
+           const box=document.createElement('div');box.innerHTML=oldPlace(p,index);const row=box.querySelector('[data-sheet-place]'),suffix=index?'_'+index:'';
+           const field=n=>row.querySelector('[name="'+n+suffix+'"]')?.closest('label');
+           const addr=field('placeAddress'),city=field('placeCity'),ref=field('placeLabel'),cat=field('placeCategory'),other=row.querySelector('[data-other-for]'),gps=row.querySelector('[data-quick-gps]');
+           rename191(addr,'Via e numero civico');rename191(city,'Luogo / Comune');rename191(ref,'Riferimento');
+           city.before(addr);if(gps)city.after(gps);
+           const maps=document.createElement('div');maps.className='client-maps191';
+           maps.innerHTML='<button type="button" class="secondary" data-maps191="'+index+'">Coordinate da Google Maps</button><details class="maps-entry191"><summary>Inserisci coordinate selezionate</summary><p class="small">In Google Maps tieni premuto sul punto, copia le coordinate e incollale qui.</p><input type="text" placeholder="44.9, 10.6" data-coords191="'+index+'"><button type="button" data-applycoords191="'+index+'">Usa coordinate</button></details><div class="small" data-locationstatus191>'+ (M.validPoint(p._mapPoint||p)?'Posizione impostata: '+Number((p._mapPoint||p).lat).toFixed(5)+', '+Number((p._mapPoint||p).lon).toFixed(5):'')+'</div>';
+           (gps||city).after(maps);
+           const quick=document.createElement('div');quick.className='quick-types191';for(const t of quickTypes191()){const b=document.createElement('button');b.type='button';b.className='secondary';b.dataset.quicktype191=t[0];b.setAttribute('aria-pressed',String(placeType(p)===t[0]));b.textContent=t[1];quick.append(b);}
+           cat.after(quick);(other||quick).after(ref);
+           return box.innerHTML;
+          };
+          const oldClientSheet=clientSheetHTML;
+          clientSheetHTML=function(){
+           const html=oldClientSheet();if(!clientDraft)return html;
+           const box=document.createElement('div');box.innerHTML=html;const f=box.querySelector('#newClientForm'),row=f.querySelector('[data-sheet-place="0"]');if(!row)return html;
+           const field=n=>f.querySelector('[name="'+n+'"]')?.closest('label');
+           const name=field('name'),phone=field('phone'),notesLabel=field('notes'),main=name.closest('section'),contacts=f.querySelector('#contactRows').closest('section');
+           rename191(name,'Nome');rename191(phone,'Numero di telefono');rename191(notesLabel,'Note');
+           row.querySelector('[name="placeAddress"]').closest('label').before(name);
+           row.querySelector('.client-maps191').after(phone);
+           const ref=(clientDraft.contacts||[])[0]||{},refBox=document.createElement('div');refBox.innerHTML=input('Numero referente','referencePhone',ref.phone||'','tel');const refLabel=refBox.firstElementChild,refInput=refLabel.querySelector('input');refInput.dataset.refName191=ref.name||'';refInput.dataset.refRole191=ref.role||'';
+           phone.after(refLabel);
+           const placePhone=field('placePhone'),placeNotes=field('placeNotes');
+           row.append(notesLabel);
+           const extra=document.createElement('details');extra.innerHTML='<summary>Altri recapiti e note del luogo</summary>';
+           if((clientDraft.contacts||[]).length)contacts.querySelector('.contact-row')?.remove();
+           extra.append(placePhone,placeNotes,contacts);row.append(extra);
+           main.remove();
+           return box.innerHTML;
+          };
+          const oldRead=readSheetContacts;
+          readSheetContacts=function(f){const rows=oldRead(f),el=f.querySelector('[name="referencePhone"]');if(!el)return rows;const phone=el.value.trim(),name=el.dataset.refName191||'';return phone||name&&name!=='Referente'?[{phone,name:name||'Referente',role:el.dataset.refRole191||'Referente'},...rows]:rows;};
+          function assign191(index,lat,lon){
+           if(!clientDraft||!M.validPoint({lat,lon})){toast('Coordinate non valide');return;}
+           captureClientSheet();const p=clientDraft.places[index];if(!p)return;
+           p.lat=lat;p.lon=lon;p._mapPoint={lat,lon,token:'chosen191-'+index};clientDraft.touched=true;render();saveRecovery();toast('Posizione impostata');
+          }
+          const oldLocation191=window.placeLocation;
+          window.placeLocation=function(o){if(!String(o.id||'').startsWith('quick-draft-'))return oldLocation191(o);assign191(Number(o.id.split('-').pop()),o.lat,o.lon);};
+          document.addEventListener('click',ev=>{
+           const a=ev.target.closest('[data-dial191]');if(a&&native){ev.preventDefault();Native.call(a.dataset.dial191);return;}
+           const q=ev.target.closest('[data-quicktype191]');if(q){const row=q.closest('[data-sheet-place]'),sel=row.querySelector('[data-place-category]');sel.value=q.dataset.quicktype191;sel.dispatchEvent(new Event('change',{bubbles:true}));for(const b of row.querySelectorAll('[data-quicktype191]'))b.setAttribute('aria-pressed',String(b===q));return;}
+           const maps=ev.target.closest('[data-maps191]');if(maps){captureClientSheet();const p=clientDraft.places[Number(maps.dataset.maps191)];const query=M.validPoint(p._mapPoint||p)?[(p._mapPoint||p).lat,(p._mapPoint||p).lon].join(','):[p.address,p.city].filter(Boolean).join(', ');maps.nextElementSibling.open=true;if(native)Native.openGoogleMaps(query);else window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query),'_blank');return;}
+           const apply=ev.target.closest('[data-applycoords191]');if(apply){const raw=apply.parentElement.querySelector('[data-coords191]').value.trim();let str=raw;try{str=decodeURIComponent(raw);}catch{}const match=str.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/)||str.match(/(?:^|[?&](?:q|query)=)\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)(?:$|[&#])/);if(!match){toast('Incolla le coordinate numeriche di Google Maps, non il link breve');return;}assign191(Number(apply.dataset.applycoords191),Number(match[1]),Number(match[2]));}
+          });
+          document.addEventListener('change',ev=>{if(ev.target.matches('[data-place-category]'))for(const b of ev.target.closest('[data-sheet-place]')?.querySelectorAll('[data-quicktype191]')||[])b.setAttribute('aria-pressed',String(b.dataset.quicktype191===ev.target.value));});
+          if(screen==='today')render();
+          })();
+          '''
+          css=r'''
+          .today-name191{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+          .today-phone191{color:inherit;text-decoration:underline;font-weight:600;white-space:nowrap}
+          .today-ref191{font-size:.9em;margin:3px 0}
+          .quick-types191{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:6px 0}
+          .quick-types191 button{min-width:0;font-size:12px;padding:7px 4px;white-space:normal}
+          .quick-types191 button[aria-pressed=true]{outline:2px solid #21b777}
+          .client-maps191{display:grid;gap:5px;margin-bottom:8px}
+          .sopralluogo-art191{object-fit:contain;display:block;margin:auto;width:32px;height:32px}
+          '''
+          for name in ('app.js','app-classic.js'):
+              p=Path('assets')/name
+              s=p.read_text()
+              assert 'function sheetPlaceHTML(' in s and 'function workArt(' in s and 'data-quick-gps' in s, name
+              p.write_text(s+'\n'+js)
+          for name in ('style.css','style-classic.css'):
+              p=Path('assets')/name
+              p.write_text(p.read_text()+'\n'+css)
+          Path('assets/sopralluogo-3d.png').write_bytes(base64.b64decode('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'))
+          p=Path('src/it/pasquale/databaseclienti/MainActivity.java')
+          s=p.read_text()
+          marker='@JavascriptInterface public void maps('
+          assert s.count(marker)==1
+          method='@JavascriptInterface public void openGoogleMaps(String query){runOnUiThread(()->{try{Intent i=new Intent(Intent.ACTION_VIEW,Uri.parse("https://www.google.com/maps/search/?api=1&query="+Uri.encode(query)));startActivity(i);}catch(Exception e){message("Google Maps non disponibile");}});}\n '
+          p.write_text(s.replace(marker,method+marker))
           PY
           node --check assets/app.js
           node --check assets/app-classic.js
