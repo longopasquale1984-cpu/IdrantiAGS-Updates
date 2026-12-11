@@ -1,7 +1,7 @@
 {
-  "versionCode": 87,
-  "versionName": "4.0.65",
+  "versionCode": 88,
+  "versionName": "4.0.66",
   "mandatory": false,
-  "notes": "Novità versione 4.0.65:\n• Nuova home illustrata per Natale, Capodanno ed Epifania.\n• Il personaggio della schermata di caricamento si veste da Babbo Natale, brinda al nuovo anno e vola sulla scopa per l’Epifania.\n• I temi cambiano automaticamente e dall’8 gennaio torna la grafica abituale.",
-  "apkUrl": "https://github.com/longopasquale1984-cpu/IdrantiAGS-Updates/releases/download/v4.0.65/IdrantiAGS-4.0.65.apk"
+  "notes": "Novità versione 4.0.66:\n• I pulsanti Naviga e WhatsApp mantengono le stesse dimensioni quando selezioni un idrante.",
+  "apkUrl": "https://github.com/longopasquale1984-cpu/IdrantiAGS-Updates/releases/download/v4.0.66/IdrantiAGS-4.0.66.apk"
 }
