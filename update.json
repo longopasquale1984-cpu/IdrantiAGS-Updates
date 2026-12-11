@@ -1,7 +1,7 @@
 {
-  "versionCode": 85,
-  "versionName": "4.0.63",
+  "versionCode": 86,
+  "versionName": "4.0.64",
   "mandatory": false,
-  "notes": "Novità versione 4.0.63:\n• Tutti gli operatori, anche quelli già registrati, scelgono una volta il nome utente su un’unica riga. Le nuove modifiche riportano quel nome nel registro.",
-  "apkUrl": "https://github.com/longopasquale1984-cpu/IdrantiAGS-Updates/releases/download/v4.0.63/IdrantiAGS-4.0.63.apk"
+  "notes": "Novità versione 4.0.64:\n• Rimossa la mini-mappa dalla home. Naviga e WhatsApp sono centrati e il pulsante Mappa apre la cartina completa.\n• Temi automatici per Natale, Capodanno ed Epifania. Dall’8 gennaio torna il tema abituale.",
+  "apkUrl": "https://github.com/longopasquale1984-cpu/IdrantiAGS-Updates/releases/download/v4.0.64/IdrantiAGS-4.0.64.apk"
 }
