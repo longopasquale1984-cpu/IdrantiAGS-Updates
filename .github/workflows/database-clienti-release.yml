@@ -292,6 +292,63 @@ jobs:
           node --check assets/app.js
           node --check assets/app-classic.js
           bash build.sh
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          for name in ('app.js','app-classic.js'):
+              p=Path('assets')/name
+              s=p.read_text()
+              s += """
+          const financeHTMLBefore193=financeHTML;
+          financeHTML=function(){
+           if(!financeUnlocked172)return financeHTMLBefore193();
+           const jobs=db.jobs.filter(j=>j.status==='done');
+           const monthJobs=jobs.filter(j=>(j.date||'').slice(0,7)===financeMonth);
+           const invoicesJobs=monthJobs.filter(isInvoiceJob);
+           const invoiceTotal=invoicesJobs.reduce((sum,j)=>sum+(invoiceStoredAmount(j)||0),0);
+           const unknownInvoices=invoicesJobs.filter(j=>invoiceStoredAmount(j)===null).length;
+           const receipts=jobs.filter(j=>!isInvoiceJob(j)).flatMap(j=>(j.payments||[]).filter(p=>(p.date||'').slice(0,7)===financeMonth));
+           const amount=xs=>xs.reduce((sum,p)=>sum+(Number.isSafeInteger(p.amount)?p.amount:0),0);
+           const method=p=>M.norm(p.method||'');
+           const cash=amount(receipts.filter(p=>method(p)==='contanti'));
+           const card=amount(receipts.filter(p=>['bancomat','pos','carta','carta di credito','carta di debito'].includes(method(p))));
+           const other=amount(receipts.filter(p=>method(p)!=='contanti'&&!['bancomat','pos','carta','carta di credito','carta di debito'].includes(method(p))));
+           const total=cash+card+other+invoiceTotal;
+           const workTotal=monthJobs.reduce((sum,j)=>sum+(invoiceStoredAmount(j)??j.total??0),0);
+           const unknown=monthJobs.filter(j=>invoiceStoredAmount(j)===null&&j.total==null).length;
+           return '<h2>Finanze</h2><label>Mese<input id="financeMonth" type="month" value="'+e(financeMonth)+'"></label>'+
+            '<section class="card"><h3>Riepilogo mensile</h3><div class="finance-month-summary">'+
+            '<p><span>Totale</span><strong>'+euro(total)+'</strong></p>'+
+            '<p><span>Contanti</span><strong>'+euro(cash)+'</strong></p>'+
+            '<p><span>Bancomat</span><strong>'+euro(card)+'</strong></p>'+
+            '<p><span>Fatture</span><strong>'+euro(invoiceTotal)+'</strong></p>'+
+            (other?'<p><span>Bonifico / altri incassi</span><strong>'+euro(other)+'</strong></p>':'')+
+            '</div><p class="small muted">Incassi in base alla data del pagamento; fatture in base alla data dell’intervento.'+(unknownInvoices?' '+unknownInvoices+' fatture senza importo indicato.':'')+'</p></section>'+
+            '<section class="card"><h3>Interventi completati nel mese</h3><strong>'+euro(workTotal)+'</strong><p>'+monthJobs.length+' interventi'+(unknown?' · '+unknown+' con importo non indicato':'')+'</p><p>Residuo sugli interventi del mese: '+euro(monthJobs.reduce((sum,j)=>sum+M.remainder(j),0))+'</p></section>'+
+            '<section class="card"><h3>Totale ancora da ricevere · tutti i mesi</h3><strong>'+euro(jobs.reduce((sum,j)=>sum+M.remainder(j),0))+'</strong>'+button('Apri conti in sospeso','openDebts')+'</section>';
+          };
+          """
+              p.write_text(s)
+          p=Path('assets/model.js')
+          s=p.read_text()
+          old="const visits=d.appointments.filter(a=>a.date===day&&a.status!=='cancelled'&&valid(a)).map("
+          new="const visits=d.appointments.filter(a=>a.date===day&&(a.status==='pending'||a.status==='done')&&valid(a)).map("
+          assert s.count(old)==1, 'appointment day filter'
+          s=s.replace(old,new)
+          old="if(j.status!=='done'||(j.date!==day&&(j.completedOn||j.date)!==day)||!valid(j))continue;"
+          new="if(j.status!=='done'||j.date!==day||!valid(j))continue;"
+          assert s.count(old)==1, 'completed job day filter'
+          p.write_text(s.replace(old,new))
+          p=Path('AndroidManifest.xml')
+          s=p.read_text()
+          assert 'android:versionCode="93"' in s and 'android:versionName="1.0.92"' in s
+          s=s.replace('android:versionCode="93"','android:versionCode="94"').replace('android:versionName="1.0.92"','android:versionName="1.0.93"')
+          p.write_text(s)
+          p=Path('build.sh')
+          s=p.read_text()
+          assert 'Database_Clienti_1.0.92.apk' in s
+          p.write_text(s.replace('Database_Clienti_1.0.92.apk','Database_Clienti_1.0.93.apk'))
+          PY
           node --check assets/app.js
           node --check assets/app-classic.js
           bash build.sh
