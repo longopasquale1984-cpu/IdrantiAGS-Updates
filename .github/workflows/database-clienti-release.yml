@@ -262,6 +262,36 @@ jobs:
           method='@JavascriptInterface public void openGoogleMaps(String query){runOnUiThread(()->{try{Intent i=new Intent(Intent.ACTION_VIEW,Uri.parse("https://www.google.com/maps/search/?api=1&query="+Uri.encode(query)));startActivity(i);}catch(Exception e){message("Google Maps non disponibile");}});}\n '
           p.write_text(s.replace(marker,method+marker))
           PY
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          for name in ('app.js','app-classic.js'):
+              p=Path('assets')/name
+              s=p.read_text()
+              s += """
+          document.addEventListener('pointerdown',ev=>{if(!ev.target.closest?.('[data-quicktype191],[data-place-category]'))return;const active=document.activeElement;if(active&&active!==ev.target&&!active.matches('select')&&active.matches('input,textarea'))active.blur();},true);
+          """
+              p.write_text(s)
+          for name in ('style.css','style-classic.css'):
+              p=Path('assets')/name
+              s=p.read_text()
+              old='.today-phone191{color:inherit;text-decoration:underline;font-weight:600;white-space:nowrap}'
+              new='.today-phone191{color:#168a45;text-decoration:none;font-weight:600;white-space:nowrap}'
+              assert s.count(old)==1, name
+              p.write_text(s.replace(old,new))
+          p=Path('AndroidManifest.xml')
+          s=p.read_text()
+          s=re.sub(r'android:versionCode="\\d+"','android:versionCode="93"',s)
+          s=re.sub(r'android:versionName="[^"]+"','android:versionName="1.0.92"',s)
+          p.write_text(s)
+          p=Path('build.sh')
+          s=p.read_text()
+          s=re.sub(r'Database_Clienti_1\\.0\\.\\d+\\.apk','Database_Clienti_1.0.92.apk',s)
+          p.write_text(s)
+          PY
+          node --check assets/app.js
+          node --check assets/app-classic.js
+          bash build.sh
           node --check assets/app.js
           node --check assets/app-classic.js
           bash build.sh
