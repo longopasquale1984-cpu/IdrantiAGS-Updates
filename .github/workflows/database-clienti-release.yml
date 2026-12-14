@@ -281,12 +281,12 @@ jobs:
               p.write_text(s.replace(old,new))
           p=Path('AndroidManifest.xml')
           s=p.read_text()
-          s=re.sub(r'android:versionCode="\\d+"','android:versionCode="93"',s)
-          s=re.sub(r'android:versionName="[^"]+"','android:versionName="1.0.92"',s)
+          s=s.replace('android:versionCode="92"','android:versionCode="93"')
+          s=s.replace('android:versionName="1.0.91"','android:versionName="1.0.92"')
           p.write_text(s)
           p=Path('build.sh')
           s=p.read_text()
-          s=re.sub(r'Database_Clienti_1\\.0\\.\\d+\\.apk','Database_Clienti_1.0.92.apk',s)
+          s=s.replace("Database_Clienti_1.0.91.apk","Database_Clienti_1.0.92.apk")
           p.write_text(s)
           PY
           node --check assets/app.js
