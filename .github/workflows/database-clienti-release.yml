@@ -404,6 +404,46 @@ jobs:
           assert 'Database_Clienti_1.0.93.apk' in s
           p.write_text(s.replace('Database_Clienti_1.0.93.apk','Database_Clienti_1.0.94.apk'))
           PY
+          python3 - <<'PY'
+          from pathlib import Path
+          for name in ('app.js','app-classic.js'):
+              p=Path('assets')/name
+              s=p.read_text()
+              s += """
+          const clientLayoutCompactBefore195=clientHTML;
+          clientHTML=function(){
+           const box=document.createElement('div');
+           box.innerHTML=clientLayoutCompactBefore195();
+           for(const details of box.querySelectorAll('details'))details.open=true;
+           return box.innerHTML;
+          };
+          """
+              p.write_text(s)
+          css="""
+          /* Client page controls: show every action in a compact, even grid. */
+          body.compact-client #main .client-quick182,
+          body.compact-client #main .client-secondary-quick194{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0}
+          body.compact-client #main button:not(.photo-thumb){box-sizing:border-box;width:100%;min-width:0;height:46px;min-height:46px;max-height:46px;padding:5px 6px;display:inline-flex;align-items:center;justify-content:center;text-align:center;font-size:13px;line-height:1.08;white-space:normal;overflow-wrap:anywhere}
+          body.compact-client #main .client-place .place-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-items:stretch}
+          body.compact-client #main .client-place .place-actions>details.place-more182[open]{display:contents}
+          body.compact-client #main .client-place .place-more182>summary{box-sizing:border-box;width:100%;height:46px;min-height:46px;padding:5px 6px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;line-height:1.08}
+          body.compact-client #main .client-history .job-card-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+          body.compact-client #main .client-place{padding:12px;margin:10px 0}
+          body.compact-client #main .client-place h3{margin:8px 0;font-size:1.2rem}
+          """
+          for name in ('style.css','style-classic.css'):
+              p=Path('assets')/name
+              p.write_text(p.read_text()+'\n'+css)
+          p=Path('AndroidManifest.xml')
+          s=p.read_text()
+          assert 'android:versionCode="95"' in s and 'android:versionName="1.0.94"' in s
+          s=s.replace('android:versionCode="95"','android:versionCode="96"').replace('android:versionName="1.0.94"','android:versionName="1.0.95"')
+          p.write_text(s)
+          p=Path('build.sh')
+          s=p.read_text()
+          assert 'Database_Clienti_1.0.94.apk' in s
+          p.write_text(s.replace('Database_Clienti_1.0.94.apk','Database_Clienti_1.0.95.apk'))
+          PY
           node --check assets/app.js
           node --check assets/app-classic.js
           bash build.sh
