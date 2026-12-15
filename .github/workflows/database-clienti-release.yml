@@ -471,6 +471,64 @@ jobs:
           assert 'Database_Clienti_1.0.95.apk' in s
           p.write_text(s.replace('Database_Clienti_1.0.95.apk','Database_Clienti_1.0.96.apk'))
           PY
+          python3 - <<'PY'
+          from pathlib import Path
+          for name in ('app.js','app-classic.js'):
+              p=Path('assets')/name
+              s=p.read_text()
+              s += """
+          const clientLayoutBefore197=clientHTML;
+          clientHTML=function(){
+           const box=document.createElement('div');
+           box.innerHTML=clientLayoutBefore197();
+           const main=box.querySelector('.client-main-actions');
+           const secondary=box.querySelector('.client-secondary-quick194');
+           if(main&&secondary)main.append(secondary);
+           if(secondary){secondary.style.width='100%';secondary.style.flexBasis='100%';secondary.style.gridColumn='1 / -1';}
+           for(const card of box.querySelectorAll('.client-place')){
+            const names=new Set(['maps','mapPlace','placeContacts','planPlace','placeDelete','capturePlace']);
+            const actions=[...card.querySelectorAll('button[data-action]')].filter(b=>names.has(b.dataset.action));
+            if(!actions.length)continue;
+            const host=card.querySelector('.place-actions')||document.createElement('div');
+            host.classList.add('place-actions-grid197');
+            const grid=document.createElement('div');
+            grid.className='place-actions-grid197-inner';
+            for(const action of actions)grid.append(action);
+            host.replaceChildren(grid);
+            if(!host.isConnected)card.append(host);
+            for(const details of card.querySelectorAll('details.place-more182'))details.remove();
+           }
+           return box.innerHTML;
+          };
+          """
+              p.write_text(s)
+          css="""
+          /* Smaller controls and dense, even two-column rows. */
+          body.compact-client #main button:not(.photo-thumb){box-sizing:border-box;width:100%;min-width:0;height:38px;min-height:38px;max-height:38px;padding:4px 5px;display:inline-flex;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.05;white-space:normal;overflow-wrap:anywhere}
+          body.compact-client #main .client-quick182,
+          body.compact-client #main .client-secondary-quick194{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:6px 0}
+          body.compact-client #main .client-secondary-quick194{width:100%;flex-basis:100%;grid-column:1/-1}
+          body.compact-client #main .client-phone163{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;align-items:center;margin:6px 0}
+          body.compact-client #main .client-phone163>button{width:100%;height:38px;min-height:38px;max-height:38px}
+          body.compact-client #main .client-place .place-actions-grid197-inner{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:100%}
+          body.compact-client #main .client-place .place-actions-grid197{display:block;width:100%;margin-top:8px}
+          body.compact-client #main .client-place{padding:10px;margin:8px 0}
+          body.compact-client #main .client-place h3{margin:6px 0;font-size:1.1rem}
+          body.compact-client #main .client-history .job-card-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+          """
+          for name in ('style.css','style-classic.css'):
+              p=Path('assets')/name
+              p.write_text(p.read_text()+'\n'+css)
+          p=Path('AndroidManifest.xml')
+          s=p.read_text()
+          assert 'android:versionCode="97"' in s and 'android:versionName="1.0.96"' in s
+          s=s.replace('android:versionCode="97"','android:versionCode="98"').replace('android:versionName="1.0.96"','android:versionName="1.0.97"')
+          p.write_text(s)
+          p=Path('build.sh')
+          s=p.read_text()
+          assert 'Database_Clienti_1.0.96.apk' in s
+          p.write_text(s.replace('Database_Clienti_1.0.96.apk','Database_Clienti_1.0.97.apk'))
+          PY
           node --check assets/app.js
           node --check assets/app-classic.js
           bash build.sh
