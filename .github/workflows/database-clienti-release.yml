@@ -6,7 +6,7 @@ on:
       - DatabaseClienti_source.zip
       - .github/workflows/database-clienti-release.yml
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: database-clienti-release
   cancel-in-progress: false
@@ -15,12 +15,467 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Inspect client layout in archived source
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Android SDK
         run: |
+          set -eu
+          export ANDROID_HOME=/usr/local/lib/android/sdk
+          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
+          echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          if [ ! -f "$ANDROID_HOME/platforms/android-35/android.jar" ] || [ ! -x "$ANDROID_HOME/build-tools/35.0.0/apksigner" ]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+          fi
+      - name: Build and verify signed APK
+        env:
+          KEYSTORE: ${{ secrets.DATABASE_CLIENTI_KEYSTORE }}
+          CLIENTI_KEY_PASSWORD: ${{ secrets.DATABASE_CLIENTI_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          unzip -q DatabaseClienti_source.zip -d "$RUNNER_TEMP/source"
+          export CLIENTI_KEYSTORE="$RUNNER_TEMP/databaseclienti.jks"
+          trap 'rm -f "$CLIENTI_KEYSTORE"' EXIT
+          printf '%s' "$KEYSTORE" | base64 --decode > "$CLIENTI_KEYSTORE"
+          chmod 600 "$CLIENTI_KEYSTORE"
+          cd "$RUNNER_TEMP/source/DatabaseClienti"
           python3 - <<'PY'
-          import zipfile
-          z=zipfile.ZipFile("DatabaseClienti_source.zip")
-          a=z.read("DatabaseClienti/assets/app.js").decode()
-          for line in a.splitlines():
-              if any(k in line for k in ['clientHTML','client-quick182','place-actions','Posizione sulla mappa','client-phone163','Elimina cliente','place-more182','client-place','client-main-actions']): print('SOURCE',line[:3500])
+          from pathlib import Path
+          for name in ('app.js','app-classic.js'):
+              p=Path('assets')/name
+              s=p.read_text()
+              old='<p class="day-title">${longDate(historyDay)} ${historyDay.slice(0,4)} · ${new Set(db.jobs.filter(j=>j.status===\'done\'&&j.date===historyDay&&(!selected||j.place===selected)).map(j=>j.client)).size} clienti</p>'
+              new='<div class="history-day-summary" style="padding:8px 0;font-weight:600"><div>${longDate(historyDay)} ${historyDay.slice(0,4)}</div><div style="font-size:13px">${new Set(db.jobs.filter(j=>j.status===\'done\'&&j.date===historyDay&&(!selected||j.place===selected)).map(j=>j.client)).size} clienti · ${db.jobs.filter(j=>j.status===\'done\'&&j.date===historyDay&&(!selected||j.place===selected)).length} interventi</div></div>'
+              assert s.count(old)==1, name
+              p.write_text(s.replace(old,new))
+          p=Path('AndroidManifest.xml')
+          s=p.read_text()
+          assert 'android:versionCode="87"' in s
+          p.write_text(s.replace('android:versionCode="87"','android:versionCode="88"').replace('android:versionName="1.0.86"','android:versionName="1.0.87"'))
+          p=Path('build.sh')
+          p.write_text(p.read_text().replace('Database_Clienti_1.0.86.apk','Database_Clienti_1.0.87.apk'))
           PY
+          node --check assets/app.js
+          node --check assets/app-classic.js
+          python3 - <<'PY'
+          from pathlib import Path
+          for name in ('app.js','app-classic.js'):
+              p=Path('assets')/name
+              s=p.read_text()
+              s=s.replace("input('Nome cliente / azienda','name',d.name,'text',true)","input('Nome cliente / azienda','name',d.name)")
+              s=s.replace("if(!d.name)throw Error('Inserisci il nome del cliente o un riferimento');","")
+              s=s.replace("if(!d.existing&&dup.length&&!d.separate){showSheetDuplicates();throw Error('Scegli la scheda esistente oppure conferma che è un cliente diverso. I dati rimangono compilati.');}","")
+              s=s.replace("input('Via e numero civico','placeAddress'+suffix,p.address)+input('Comune','placeCity'+suffix,p.city)","input('Comune','placeCity'+suffix,p.city,'text',false,'list=quickCities')+input('Via','placeAddress'+suffix,p.address,'text',false,'list=quickStreets'+index)+input('Civico','placeNumber'+suffix,p.number||'','text',false,'inputmode=decimal')+'<datalist id=quickStreets'+index+'></datalist><button type=button data-quick-gps='+index+'>Usa posizione attuale</button>'")
+              s=s.replace("address:value('placeAddress'+s),city:","address:[value('placeAddress'+s),value('placeNumber'+s)].filter(Boolean).join(' '),number:value('placeNumber'+s),city:")
+              s=s.replace("p.address,'text',false,'list=quickStreets'","(p.number&&p.address.endsWith(' '+p.number)?p.address.slice(0,-p.number.length-1):p.address),'text',false,'list=quickStreets'")
+              s=s.replace("const callback=d.onSaved;clientDraft=null","const callback=d.onSaved;clientDraft=null")
+              s += '''
+          ;(()=>{
+          const baseBind=bindClientSheet;
+          bindClientSheet=function(){
+            baseBind();
+            const f=document.querySelector('#newClientForm');
+            if(!f)return;
+            const cities=document.createElement('datalist');cities.id='quickCities';f.append(cities);
+            const fill=(el,values)=>{if(!el)return;const counts=new Map();for(const v of values.filter(Boolean))counts.set(v,(counts.get(v)||0)+1);el.replaceChildren(...[...counts.keys()].sort((a,b)=>counts.get(b)-counts.get(a)||a.localeCompare(b)).map(v=>{const o=document.createElement('option');o.value=v;return o;}));};
+            const refresh=()=>{fill(cities,db.places.filter(p=>!p.deleted).map(p=>p.city));f.querySelectorAll('[data-sheet-place]').forEach((row,i)=>{const city=row.querySelector('[name^=placeCity]').value;fill(row.querySelector('datalist'),db.places.filter(p=>!p.deleted&&M.norm(p.city)===M.norm(city)).map(p=>(p.address||'').replace(/\\s+\\d+[a-zA-Z/]*$/,'')));});};
+            refresh();f.addEventListener('input',refresh);
+            const b=document.createElement('button');b.type='button';b.textContent='Salva e registra intervento';f.querySelector('.row.actions').append(b);b.onclick=()=>{if(!clientDraft.onSaved)clientDraft.onSaved=(c,p)=>startJob(c,p);saveClientSheet();};
+            f.addEventListener('click',ev=>{const b=ev.target.closest('[data-quick-gps]');if(b&&native)Native.capturePlace('quick-draft-'+b.dataset.quickGps);});
+            let timer;f.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>{if(screen==='clientnew'&&clientDraft)saveRecovery();},400);});
+          };
+          const oldLocation=window.placeLocation;
+          window.placeLocation=function(o){if(!String(o.id||'').startsWith('quick-draft-'))return oldLocation(o);if(!clientDraft)return;captureClientSheet();const i=Number(o.id.split('-').pop()),p=clientDraft.places[i];if(!p)return;p.lat=o.lat;p.lon=o.lon;p._mapPoint={lat:o.lat,lon:o.lon,token:'quick-draft-'+i};Native.reverseMapPoint(JSON.stringify(p._mapPoint));};
+          const oldAddress=window.mapPointAddress;
+          window.mapPointAddress=function(o){if(!String(o.token||'').startsWith('quick-draft-'))return oldAddress(o);if(!clientDraft)return;const i=Number(o.token.split('-').pop()),p=clientDraft.places[i];if(!p)return;if(!o.error){p.address=o.address||p.address;p.city=o.city||p.city;p.number='';}render();saveRecovery();};
+          })();
+          '''
+              p.write_text(s)
+          p=Path('AndroidManifest.xml')
+          s=p.read_text()
+          import re
+          s=re.sub(r'android:versionCode="\d+"','android:versionCode="92"',s)
+          s=re.sub(r'android:versionName="[^"]+"','android:versionName="1.0.91"',s)
+          p.write_text(s)
+          p=Path('build.sh')
+          p.write_text(re.sub(r'Database_Clienti_1\.0\.\d+\.apk','Database_Clienti_1.0.91.apk',p.read_text()))
+          PY
+          python3 - <<'PY'
+          from pathlib import Path
+          for name in ('app.js','app-classic.js'):
+              p=Path('assets')/name
+              s=p.read_text()
+              s=s.replace('<span>Manuale</span>','<span>Contanti</span>')
+              start=s.index('function paymentForm(')
+              end=s.index('\n',start)
+              old=s[start:end]
+              new=old.replace("method='Contanti'","method='Contanti',quick=false")
+              new=new.replace("(full?'<p>Registra", "(quick?moneyField('Importo ricevuto €','amount',null,true):(full?'<p>Registra")
+              new=new.replace("defaultPaymentDate,'date',false),()=>", "defaultPaymentDate,'date',false)),()=>")
+              new=new.replace("purpose=full?'saldo':val('purpose')","purpose=full||quick?'saldo':val('purpose')")
+              new=new.replace("method:val('method'),date:val('date')||defaultPaymentDate,dateExplicit:!!val('date')&&(paymentDateTouched||val('date')!==defaultPaymentDate)","method:quick?method:val('method'),date:quick?defaultPaymentDate:val('date')||defaultPaymentDate,dateExplicit:!quick&&!!val('date')&&(paymentDateTouched||val('date')!==defaultPaymentDate)")
+              assert new!=old and 'quick?method' in new
+              s=s[:start]+new+s[end:]
+              s=s.replace("paymentForm(undefined,false,id||'Contanti')","paymentForm(undefined,false,id||'Contanti',true)")
+              s=s.replace("input('Via','placeAddress'+suffix,(p.number&&p.address.endsWith(' '+p.number)?p.address.slice(0,-p.number.length-1):p.address),'text',false,'list=quickStreets'+index)+input('Civico','placeNumber'+suffix,p.number||'','text',false,'inputmode=decimal')","input('Via e numero civico','placeAddress'+suffix,p.address,'text',false,'list=quickStreets'+index)")
+              s=s.replace("address:[value('placeAddress'+s),value('placeNumber'+s)].filter(Boolean).join(' '),number:value('placeNumber'+s),city:","address:value('placeAddress'+s),city:")
+              s=s.replace("data-quick-gps='+index+'>Usa posizione attuale","data-quick-gps='+index+'>Posizione attuale")
+              p.write_text(s)
+          PY
+          node --check assets/app.js
+          node --check assets/app-classic.js
+          python3 - <<'PY'
+          from pathlib import Path
+          for name in ('app.js','app-classic.js'):
+              p=Path('assets')/name
+              s=p.read_text()
+              marker='// Reveal fields on keyboard/focus changes; never fight manual page scrolling.'
+              assert s.count(marker)==1, name
+              fix="""(function installSingleTapActions(){
+           document.addEventListener('mousedown',ev=>{
+            const active=document.activeElement;
+            const button=ev.target.closest?.('button');
+            if(ev.button!==0||!button||button.disabled||!active?.matches?.('input,textarea'))return;
+            if(active.matches('input[type=checkbox],input[type=radio],input[type=hidden]'))return;
+            ev.preventDefault();
+           },true);
+          })();
+          """
+              p.write_text(s.replace(marker,fix+'\n'+marker))
+          PY
+          node --check assets/app.js
+          node --check assets/app-classic.js
+          python3 - <<'PY'
+          from pathlib import Path
+          import base64
+          js=r'''
+          ;(()=>{
+          const newTypes=[['fuel','Distributore','#e7b64b'],['redcross','Croce Rossa','#d94f4f'],['health','Struttura sanitaria','#52a6ac']];
+          for(const t of newTypes)if(!TYPE_DEFS.some(x=>x[0]===t[0]))TYPE_DEFS.splice(TYPE_DEFS.length-1,0,t);
+          const oldTypeSvg=typeSvg;
+          typeSvg=function(type,size=28){
+           const t=newTypes.find(x=>x[0]===type);if(!t)return oldTypeSvg(type,size);
+           const shape=type==='fuel'?'<rect x="4" y="3" width="12" height="19" rx="2" fill="#e7b64b"/><rect x="6" y="5" width="8" height="6" rx="1" fill="#e6f4f5"/><path d="M16 12h2v7q0 3 3 2V9l-3-4" fill="none" stroke="#43565c" stroke-width="2"/>':'<rect x="2" y="3" width="20" height="19" rx="3" fill="#eef5f3"/><path d="M9 6h6v5h5v6h-5v5H9v-5H4v-6h5z" fill="'+t[2]+'"/>';
+           return '<svg class="type-icon" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" aria-hidden="true">'+shape+'</svg>';
+          };
+          const oldWorkArt=workArt;
+          workArt=function(name){return /sopralluog/.test(M.norm(name))?'<img src="sopralluogo-3d.png" class="sopralluogo-art191" width="32" height="32" alt="" aria-hidden="true">':oldWorkArt(name);};
+          function dial191(phone){const a=document.createElement('a');a.className='today-phone191';a.href='tel:'+encodeURIComponent(phone);a.dataset.dial191=phone;a.textContent=phone;return a;}
+          function todayContacts191(box,c,p,head){
+           if(!head)return;
+           head.classList.add('today-name191');
+           if(c?.phone)head.append(' ',dial191(c.phone));
+           const refs=[...(c?.contacts||[]),...(p?.contactRefs||[]).map(r=>{const x=contactRecord(r.contactId);return x?{...x,role:r.role}:null;}).filter(Boolean)];
+           const seen=new Set([M.norm(c?.phone||'')]);let anchor=head;
+           for(const x of refs){if(!x.phone||seen.has(M.norm(x.phone)))continue;seen.add(M.norm(x.phone));
+            const line=document.createElement('div');line.className='today-ref191';line.textContent=(x.name&&x.name!=='Referente'?'Referente: '+x.name:'Referente')+' · ';line.append(dial191(x.phone));anchor.after(line);anchor=line;
+           }
+           for(const b of box.querySelectorAll('button'))if(b.dataset.action==='call'||b.textContent.trim()==='Chiama')b.remove();
+          }
+          const oldAppointment=appointmentCard;
+          appointmentCard=function(a,next){const html=oldAppointment(a,next);if(screen!=='today')return html;const box=document.createElement('div');box.innerHTML=html;todayContacts191(box,by('clients',a.client),by('places',a.place),box.querySelector('h3'));return box.innerHTML;};
+          const oldJob=jobCard;
+          jobCard=function(j){const html=oldJob(j);if(screen!=='today')return html;const box=document.createElement('div');box.innerHTML=html;todayContacts191(box,by('clients',j.client),by('places',j.place),box.querySelector('.history-job>.row>b'));return box.innerHTML;};
+          const oldToday=todayHTML;
+          todayHTML=function(){const box=document.createElement('div');box.innerHTML=oldToday();for(const b of box.querySelectorAll('[data-action="draft"]')){const j=by('jobs',b.dataset.id),card=b.closest('.card');if(j&&card)todayContacts191(card,by('clients',j.client),by('places',j.place),card.querySelector('b'));}return box.innerHTML;};
+          const oldTypeFields=typeFields;
+          typeFields=function(...args){return oldTypeFields(...args).replace('Tipologia del luogo','Tipologia luogo');};
+          function quickTypes191(){const counts=new Map();for(const p of db.places||[])if(!p.deleted&&p.category)counts.set(p.category,(counts.get(p.category)||0)+1);const fallback=['home','condo','factory','site'];return TYPE_DEFS.filter(t=>t[0]!=='unspecified').sort((a,b)=>(counts.get(b[0])||0)-(counts.get(a[0])||0)||(fallback.indexOf(a[0])<0?99:fallback.indexOf(a[0]))-(fallback.indexOf(b[0])<0?99:fallback.indexOf(b[0]))||a[1].localeCompare(b[1])).slice(0,4);}
+          function rename191(label,text){if(label?.firstChild?.nodeType===3)label.firstChild.nodeValue=text;}
+          const oldPlace=sheetPlaceHTML;
+          sheetPlaceHTML=function(p,index){
+           const box=document.createElement('div');box.innerHTML=oldPlace(p,index);const row=box.querySelector('[data-sheet-place]'),suffix=index?'_'+index:'';
+           const field=n=>row.querySelector('[name="'+n+suffix+'"]')?.closest('label');
+           const addr=field('placeAddress'),city=field('placeCity'),ref=field('placeLabel'),cat=field('placeCategory'),other=row.querySelector('[data-other-for]'),gps=row.querySelector('[data-quick-gps]');
+           rename191(addr,'Via e numero civico');rename191(city,'Luogo / Comune');rename191(ref,'Riferimento');
+           city.before(addr);if(gps)city.after(gps);
+           const maps=document.createElement('div');maps.className='client-maps191';
+           maps.innerHTML='<button type="button" class="secondary" data-maps191="'+index+'">Coordinate da Google Maps</button><details class="maps-entry191"><summary>Inserisci coordinate selezionate</summary><p class="small">In Google Maps tieni premuto sul punto, copia le coordinate e incollale qui.</p><input type="text" placeholder="44.9, 10.6" data-coords191="'+index+'"><button type="button" data-applycoords191="'+index+'">Usa coordinate</button></details><div class="small" data-locationstatus191>'+ (M.validPoint(p._mapPoint||p)?'Posizione impostata: '+Number((p._mapPoint||p).lat).toFixed(5)+', '+Number((p._mapPoint||p).lon).toFixed(5):'')+'</div>';
+           (gps||city).after(maps);
+           const quick=document.createElement('div');quick.className='quick-types191';for(const t of quickTypes191()){const b=document.createElement('button');b.type='button';b.className='secondary';b.dataset.quicktype191=t[0];b.setAttribute('aria-pressed',String(placeType(p)===t[0]));b.textContent=t[1];quick.append(b);}
+           cat.after(quick);(other||quick).after(ref);
+           return box.innerHTML;
+          };
+          const oldClientSheet=clientSheetHTML;
+          clientSheetHTML=function(){
+           const html=oldClientSheet();if(!clientDraft)return html;
+           const box=document.createElement('div');box.innerHTML=html;const f=box.querySelector('#newClientForm'),row=f.querySelector('[data-sheet-place="0"]');if(!row)return html;
+           const field=n=>f.querySelector('[name="'+n+'"]')?.closest('label');
+           const name=field('name'),phone=field('phone'),notesLabel=field('notes'),main=name.closest('section'),contacts=f.querySelector('#contactRows').closest('section');
+           rename191(name,'Nome');rename191(phone,'Numero di telefono');rename191(notesLabel,'Note');
+           row.querySelector('[name="placeAddress"]').closest('label').before(name);
+           row.querySelector('.client-maps191').after(phone);
+           const ref=(clientDraft.contacts||[])[0]||{},refBox=document.createElement('div');refBox.innerHTML=input('Numero referente','referencePhone',ref.phone||'','tel');const refLabel=refBox.firstElementChild,refInput=refLabel.querySelector('input');refInput.dataset.refName191=ref.name||'';refInput.dataset.refRole191=ref.role||'';
+           phone.after(refLabel);
+           const placePhone=field('placePhone'),placeNotes=field('placeNotes');
+           row.append(notesLabel);
+           const extra=document.createElement('details');extra.innerHTML='<summary>Altri recapiti e note del luogo</summary>';
+           if((clientDraft.contacts||[]).length)contacts.querySelector('.contact-row')?.remove();
+           extra.append(placePhone,placeNotes,contacts);row.append(extra);
+           main.remove();
+           return box.innerHTML;
+          };
+          const oldRead=readSheetContacts;
+          readSheetContacts=function(f){const rows=oldRead(f),el=f.querySelector('[name="referencePhone"]');if(!el)return rows;const phone=el.value.trim(),name=el.dataset.refName191||'';return phone||name&&name!=='Referente'?[{phone,name:name||'Referente',role:el.dataset.refRole191||'Referente'},...rows]:rows;};
+          function assign191(index,lat,lon){
+           if(!clientDraft||!M.validPoint({lat,lon})){toast('Coordinate non valide');return;}
+           captureClientSheet();const p=clientDraft.places[index];if(!p)return;
+           p.lat=lat;p.lon=lon;p._mapPoint={lat,lon,token:'chosen191-'+index};clientDraft.touched=true;render();saveRecovery();toast('Posizione impostata');
+          }
+          const oldLocation191=window.placeLocation;
+          window.placeLocation=function(o){if(!String(o.id||'').startsWith('quick-draft-'))return oldLocation191(o);assign191(Number(o.id.split('-').pop()),o.lat,o.lon);};
+          document.addEventListener('click',ev=>{
+           const a=ev.target.closest('[data-dial191]');if(a&&native){ev.preventDefault();Native.call(a.dataset.dial191);return;}
+           const q=ev.target.closest('[data-quicktype191]');if(q){const row=q.closest('[data-sheet-place]'),sel=row.querySelector('[data-place-category]');sel.value=q.dataset.quicktype191;sel.dispatchEvent(new Event('change',{bubbles:true}));for(const b of row.querySelectorAll('[data-quicktype191]'))b.setAttribute('aria-pressed',String(b===q));return;}
+           const maps=ev.target.closest('[data-maps191]');if(maps){captureClientSheet();const p=clientDraft.places[Number(maps.dataset.maps191)];const query=M.validPoint(p._mapPoint||p)?[(p._mapPoint||p).lat,(p._mapPoint||p).lon].join(','):[p.address,p.city].filter(Boolean).join(', ');maps.nextElementSibling.open=true;if(native)Native.openGoogleMaps(query);else window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query),'_blank');return;}
+           const apply=ev.target.closest('[data-applycoords191]');if(apply){const raw=apply.parentElement.querySelector('[data-coords191]').value.trim();let str=raw;try{str=decodeURIComponent(raw);}catch{}const match=str.match(/!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/)||str.match(/(?:^|[?&](?:q|query)=)\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)(?:$|[&#])/);if(!match){toast('Incolla le coordinate numeriche di Google Maps, non il link breve');return;}assign191(Number(apply.dataset.applycoords191),Number(match[1]),Number(match[2]));}
+          });
+          document.addEventListener('change',ev=>{if(ev.target.matches('[data-place-category]'))for(const b of ev.target.closest('[data-sheet-place]')?.querySelectorAll('[data-quicktype191]')||[])b.setAttribute('aria-pressed',String(b.dataset.quicktype191===ev.target.value));});
+          if(screen==='today')render();
+          })();
+          '''
+          css=r'''
+          .today-name191{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+          .today-phone191{color:inherit;text-decoration:underline;font-weight:600;white-space:nowrap}
+          .today-ref191{font-size:.9em;margin:3px 0}
+          .quick-types191{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:6px 0}
+          .quick-types191 button{min-width:0;font-size:12px;padding:7px 4px;white-space:normal}
+          .quick-types191 button[aria-pressed=true]{outline:2px solid #21b777}
+          .client-maps191{display:grid;gap:5px;margin-bottom:8px}
+          .sopralluogo-art191{object-fit:contain;display:block;margin:auto;width:32px;height:32px}
+          '''
+          for name in ('app.js','app-classic.js'):
+              p=Path('assets')/name
+              s=p.read_text()
+              assert 'function sheetPlaceHTML(' in s and 'function workArt(' in s and 'data-quick-gps' in s, name
+              p.write_text(s+'\n'+js)
+          for name in ('style.css','style-classic.css'):
+              p=Path('assets')/name
+              p.write_text(p.read_text()+'\n'+css)
+          Path('assets/sopralluogo-3d.png').write_bytes(base64.b64decode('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'))
+          p=Path('src/it/pasquale/databaseclienti/MainActivity.java')
+          s=p.read_text()
+          marker='@JavascriptInterface public void maps('
+          assert s.count(marker)==1
+          method='@JavascriptInterface public void openGoogleMaps(String query){runOnUiThread(()->{try{Intent i=new Intent(Intent.ACTION_VIEW,Uri.parse("https://www.google.com/maps/search/?api=1&query="+Uri.encode(query)));startActivity(i);}catch(Exception e){message("Google Maps non disponibile");}});}\n '
+          p.write_text(s.replace(marker,method+marker))
+          PY
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          for name in ('app.js','app-classic.js'):
+              p=Path('assets')/name
+              s=p.read_text()
+              s += """
+          document.addEventListener('pointerdown',ev=>{if(!ev.target.closest?.('[data-quicktype191],[data-place-category]'))return;const active=document.activeElement;if(active&&active!==ev.target&&!active.matches('select')&&active.matches('input,textarea'))active.blur();},true);
+          """
+              p.write_text(s)
+          for name in ('style.css','style-classic.css'):
+              p=Path('assets')/name
+              s=p.read_text()
+              old='.today-phone191{color:inherit;text-decoration:underline;font-weight:600;white-space:nowrap}'
+              new='.today-phone191{color:#168a45;text-decoration:none;font-weight:600;white-space:nowrap}'
+              assert s.count(old)==1, name
+              p.write_text(s.replace(old,new))
+          p=Path('AndroidManifest.xml')
+          s=p.read_text()
+          s=s.replace('android:versionCode="92"','android:versionCode="93"')
+          s=s.replace('android:versionName="1.0.91"','android:versionName="1.0.92"')
+          p.write_text(s)
+          p=Path('build.sh')
+          s=p.read_text()
+          s=s.replace("Database_Clienti_1.0.91.apk","Database_Clienti_1.0.92.apk")
+          p.write_text(s)
+          PY
+          node --check assets/app.js
+          node --check assets/app-classic.js
+          bash build.sh
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          for name in ('app.js','app-classic.js'):
+              p=Path('assets')/name
+              s=p.read_text()
+              s += """
+          const financeHTMLBefore193=financeHTML;
+          financeHTML=function(){
+           if(!financeUnlocked172)return financeHTMLBefore193();
+           const jobs=db.jobs.filter(j=>j.status==='done');
+           const monthJobs=jobs.filter(j=>(j.date||'').slice(0,7)===financeMonth);
+           const invoicesJobs=monthJobs.filter(isInvoiceJob);
+           const invoiceTotal=invoicesJobs.reduce((sum,j)=>sum+(invoiceStoredAmount(j)||0),0);
+           const unknownInvoices=invoicesJobs.filter(j=>invoiceStoredAmount(j)===null).length;
+           const receipts=jobs.filter(j=>!isInvoiceJob(j)).flatMap(j=>(j.payments||[]).filter(p=>(p.date||'').slice(0,7)===financeMonth));
+           const amount=xs=>xs.reduce((sum,p)=>sum+(Number.isSafeInteger(p.amount)?p.amount:0),0);
+           const method=p=>M.norm(p.method||'');
+           const cash=amount(receipts.filter(p=>method(p)==='contanti'));
+           const card=amount(receipts.filter(p=>['bancomat','pos','carta','carta di credito','carta di debito'].includes(method(p))));
+           const other=amount(receipts.filter(p=>method(p)!=='contanti'&&!['bancomat','pos','carta','carta di credito','carta di debito'].includes(method(p))));
+           const total=cash+card+other+invoiceTotal;
+           const workTotal=monthJobs.reduce((sum,j)=>sum+(invoiceStoredAmount(j)??j.total??0),0);
+           const unknown=monthJobs.filter(j=>invoiceStoredAmount(j)===null&&j.total==null).length;
+           return '<h2>Finanze</h2><label>Mese<input id="financeMonth" type="month" value="'+e(financeMonth)+'"></label>'+
+            '<section class="card"><h3>Riepilogo mensile</h3><div class="finance-month-summary">'+
+            '<p><span>Totale</span><strong>'+euro(total)+'</strong></p>'+
+            '<p><span>Contanti</span><strong>'+euro(cash)+'</strong></p>'+
+            '<p><span>Bancomat</span><strong>'+euro(card)+'</strong></p>'+
+            '<p><span>Fatture</span><strong>'+euro(invoiceTotal)+'</strong></p>'+
+            (other?'<p><span>Bonifico / altri incassi</span><strong>'+euro(other)+'</strong></p>':'')+
+            '</div><p class="small muted">Incassi in base alla data del pagamento; fatture in base alla data dell’intervento.'+(unknownInvoices?' '+unknownInvoices+' fatture senza importo indicato.':'')+'</p></section>'+
+            '<section class="card"><h3>Interventi completati nel mese</h3><strong>'+euro(workTotal)+'</strong><p>'+monthJobs.length+' interventi'+(unknown?' · '+unknown+' con importo non indicato':'')+'</p><p>Residuo sugli interventi del mese: '+euro(monthJobs.reduce((sum,j)=>sum+M.remainder(j),0))+'</p></section>'+
+            '<section class="card"><h3>Totale ancora da ricevere · tutti i mesi</h3><strong>'+euro(jobs.reduce((sum,j)=>sum+M.remainder(j),0))+'</strong>'+button('Apri conti in sospeso','openDebts')+'</section>';
+          };
+          """
+              p.write_text(s)
+          p=Path('assets/model.js')
+          s=p.read_text()
+          old="const visits=d.appointments.filter(a=>a.date===day&&a.status!=='cancelled'&&valid(a)).map("
+          new="const visits=d.appointments.filter(a=>a.date===day&&(a.status==='pending'||a.status==='done')&&valid(a)).map("
+          assert s.count(old)==1, 'appointment day filter'
+          s=s.replace(old,new)
+          old="if(j.status!=='done'||(j.date!==day&&(j.completedOn||j.date)!==day)||!valid(j))continue;"
+          new="if(j.status!=='done'||j.date!==day||!valid(j))continue;"
+          assert s.count(old)==1, 'completed job day filter'
+          p.write_text(s.replace(old,new))
+          p=Path('AndroidManifest.xml')
+          s=p.read_text()
+          assert 'android:versionCode="93"' in s and 'android:versionName="1.0.92"' in s
+          s=s.replace('android:versionCode="93"','android:versionCode="94"').replace('android:versionName="1.0.92"','android:versionName="1.0.93"')
+          p.write_text(s)
+          p=Path('build.sh')
+          s=p.read_text()
+          assert 'Database_Clienti_1.0.92.apk' in s
+          p.write_text(s.replace('Database_Clienti_1.0.92.apk','Database_Clienti_1.0.93.apk'))
+          PY
+          python3 - <<'PY'
+          from pathlib import Path
+          for name in ('app.js','app-classic.js'):
+              p=Path('assets')/name
+              s=p.read_text()
+              s += """
+          const originalClient198=clientHTML;
+          clientHTML=function(){
+           const box=document.createElement('div');
+           box.innerHTML=originalClient198.apply(this,arguments);
+           const quick=box.querySelector('.client-quick182'),edit=box.querySelector('.client-edit182');
+           function arrange(host,extra,order){
+            const grid=document.createElement('div');
+            grid.className='sheetActions198';
+            const actions=[...host.querySelectorAll('button'),...(extra?extra.querySelectorAll('button'):[])];
+            for(const key of order){
+             const b=actions.find(x=>x.dataset.action===key);
+             if(b)grid.append(b);
+            }
+            for(const b of actions)if(!grid.contains(b))grid.append(b);
+            host.replaceWith(grid);
+            if(extra)extra.remove();
+           }
+           if(quick)arrange(quick,edit,['jobClient','appointmentClient','clientNavigate182','placeNew','clientEdit','clientDelete']);
+           for(const host of box.querySelectorAll('.client-place .place-actions')){
+            arrange(host,null,['maps','pickGps86','placeContacts','planPlace','capturePlace','placeDelete']);
+           }
+           for(const d of box.querySelectorAll('details'))d.open=true;
+           return box.innerHTML;
+          };
+          """
+              p.write_text(s)
+          css="""
+          body.compact-client #main .sheetActions198{
+           display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-column:1/-1!important;
+           width:100%!important;box-sizing:border-box;gap:5px!important;margin:6px 0!important;flex:0 0 100%;
+          }
+          body.compact-client #main .sheetActions198>button,
+          body.compact-client #main .client-phone163 button,
+          body.compact-client #main .client-history button:not(.photo-thumb){
+           display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;
+           min-width:0!important;width:100%!important;max-width:none!important;margin:0!important;grid-column:auto!important;
+           padding:2px 3px!important;min-height:36px!important;height:auto!important;max-height:none!important;
+           font-size:12px!important;line-height:1.16!important;white-space:normal!important;text-align:center!important;
+           border-radius:10px!important;gap:3px!important;overflow-wrap:normal!important;
+          }
+          body.compact-client #main .sheetActions198{grid-auto-rows:1fr}
+          body.compact-client #main .sheetActions198 button img{width:15px!important;height:15px!important;flex:none}
+          body.compact-client #main .client-heading,body.compact-client #main .client-heading h2,
+          body.compact-client #main .client-places-heading,body.compact-client #main .client-places-heading h3{
+           min-height:0!important;margin:4px 0!important;padding:0!important;display:block!important}
+          body.compact-client #main .client-phone163{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;align-items:center;margin:5px 0!important}
+          body.compact-client #main .client-place{padding:9px!important;margin:5px 0!important}
+          body.compact-client #main .client-place :is(h3,p){margin:3px 0!important}
+          body.compact-client #main .client-history summary{padding:6px 0!important;min-height:0!important}
+          """
+          for name in ('style.css','style-classic.css'):
+              p=Path('assets')/name
+              p.write_text(p.read_text()+'\n'+css)
+          p=Path('AndroidManifest.xml')
+          p.write_text(p.read_text().replace('android:versionCode="94"','android:versionCode="99"').replace('android:versionName="1.0.93"','android:versionName="1.0.98"'))
+          p=Path('build.sh')
+          p.write_text(p.read_text().replace('Database_Clienti_1.0.93.apk','Database_Clienti_1.0.98.apk'))
+          PY
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess,re
+          js=Path('assets/app.js').read_text().split('const originalClient198=')[-1]
+          jsSource=Path("assets/app.js").read_text()
+          css=Path('assets/style.css').read_text()
+          page="""<style>"""+css+"""</style><body class="compact-client"><main id="main" style="width:320px"></main><script>
+          function button(label,action){return '<button data-action="'+action+'">'+label+'</button>'}
+          const c={id:1},p={id:2},actions=document.createElement('div');
+          function clientHTML(){
+           const menu=document.createElement('div');document.body.append(menu);
+           """+ "menu.outerHTML="+next(x for x in jsSource.splitlines() if 'menu.outerHTML=' in x and 'client-edit182' in x).split('menu.outerHTML=')[1].split(';}')[0]+""";
+           const quick="""+next(x for x in jsSource.splitlines() if 'const quick=' in x and 'client-quick182' in x).split('const quick=')[1].split(';if(heading)')[0]+""";
+           actions.innerHTML="""+next(x for x in jsSource.splitlines() if 'actions.innerHTML=' in x and 'place-more182' in x).split('actions.innerHTML=')[1].split(';card.')[0]+""";
+           return document.querySelector('.client-edit182').outerHTML+quick+'<section class="card client-place"><div class="place-actions">'+actions.innerHTML+'</div></section>';
+          }
+          const originalClient198="""+js+"""
+          document.querySelector('main').innerHTML=clientHTML();
+          document.body.innerHTML='<pre>'+JSON.stringify([...document.querySelectorAll('main button')].map(b=>[b.dataset.action,b.offsetLeft,b.offsetTop,b.offsetWidth,b.offsetHeight,b.scrollWidth]))+'</pre>';
+          </script>"""
+          file=Path('/tmp/client-preview.html')
+          file.write_text(page)
+          out=subprocess.check_output(['google-chrome','--headless','--disable-gpu','--dump-dom',file.as_uri()],text=True)
+          print('GEOMETRY',re.findall('<pre>(.*?)</pre>',out))
+          PY
+          node --check assets/app.js
+          node --check assets/app-classic.js
+          bash build.sh
+          mkdir -p "$GITHUB_WORKSPACE/database-clienti"
+          cp release/*.apk "$GITHUB_WORKSPACE/database-clienti/"
+      - name: Validate version and certificate, prepare update feed
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib, hashlib, subprocess, os, re, datetime
+          import xml.etree.ElementTree as ET
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'source/DatabaseClienti'
+          m=ET.parse(root/'AndroidManifest.xml').getroot()
+          ns='{http://schemas.android.com/apk/res/android}'
+          version=m.attrib[ns+'versionName']
+          code=int(m.attrib[ns+'versionCode'])
+          assert m.attrib['package']=='it.pasquale.databaseclienti'
+          assert re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+',version)
+          folder=pathlib.Path('database-clienti')
+          feed=folder/'update.json'
+          old=json.loads(feed.read_text())
+          assert code>int(old['versionCode']), 'Version must increase'
+          apk=folder/f'Database_Clienti_{version}.apk'
+          previous=folder/pathlib.PurePosixPath(old['apkUrl']).name
+          signer=pathlib.Path(os.environ['ANDROID_HOME'])/'build-tools/35.0.0/apksigner'
+          def cert(p):
+              out=subprocess.check_output([str(signer),'verify','--print-certs',str(p)],text=True)
+              return re.findall(r'certificate SHA-256 digest: ([0-9a-fA-F]+)',out)
+          a,b=cert(apk),cert(previous)
+          assert a and a==b, 'Signing certificate mismatch'
+          data=dict(versionCode=code,versionName=version,publishedAt=datetime.datetime.now(datetime.timezone.utc).isoformat(),notes='Aggiornamento Database Clienti '+version,apkUrl='https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/'+apk.name,sha256=hashlib.sha256(apk.read_bytes()).hexdigest())
+          feed.write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
+          PY
+      - name: Publish APK and update feed together
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add database-clienti/
+          git commit -m "Publish Database Clienti signed update"
+          git push origin HEAD:main
