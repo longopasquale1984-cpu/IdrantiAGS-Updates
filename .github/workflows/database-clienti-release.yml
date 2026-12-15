@@ -349,6 +349,61 @@ jobs:
           assert 'Database_Clienti_1.0.92.apk' in s
           p.write_text(s.replace('Database_Clienti_1.0.92.apk','Database_Clienti_1.0.93.apk'))
           PY
+          python3 - <<'PY'
+          from pathlib import Path
+          for name in ('app.js','app-classic.js'):
+              p=Path('assets')/name
+              s=p.read_text()
+              s += """
+          const clientLayoutBefore194=clientHTML;
+          clientHTML=function(){
+           const box=document.createElement('div');
+           box.innerHTML=clientLayoutBefore194();
+           const quick=box.querySelector('.client-quick182');
+           if(quick){
+            const secondary=document.createElement('div');
+            secondary.className='client-secondary-quick194';
+            for(const selector of ['[data-action="maps"]','[data-action="placeNew"]']){
+             const action=quick.querySelector(selector);
+             if(action)secondary.append(action);
+            }
+            if(secondary.children.length)quick.after(secondary);
+           }
+           for(const card of box.querySelectorAll('.client-place')){
+            const more=card.querySelector('details.place-more182');
+            if(more)for(const action of card.querySelectorAll('[data-action="mapPlace"],[data-action="capturePlace"]'))if(!action.closest('details'))more.append(action);
+           }
+           for(const details of box.querySelectorAll('details'))details.open=false;
+           return box.innerHTML;
+          };
+          """
+              p.write_text(s)
+          css="""
+          /* Cleaner client sheet: primary tasks first; place maintenance stays folded. */
+          body.compact-client #main .client-quick182{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+          body.compact-client #main .client-quick182>button{min-height:56px;padding:9px 7px;font-size:15px;line-height:1.2}
+          body.compact-client #main .client-secondary-quick194{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
+          body.compact-client #main .client-secondary-quick194>button{min-height:42px;padding:7px 8px;font-size:14px}
+          body.compact-client #main .client-place .place-actions{gap:8px;align-items:center}
+          body.compact-client #main .client-place .place-actions>[data-action="maps"]{flex:1;min-height:48px}
+          body.compact-client #main .client-place .place-more182{flex-basis:100%;margin-top:4px}
+          body.compact-client #main .client-place .place-more182>summary{padding:9px 4px;font-size:14px}
+          body.compact-client #main .client-place .place-more182>button{min-height:42px;margin:4px;padding:8px;font-size:14px}
+          body.compact-client #main .client-history,body.compact-client #main .agreed-tariffs182{margin-top:10px}
+          """
+          for name in ('style.css','style-classic.css'):
+              p=Path('assets')/name
+              p.write_text(p.read_text()+'\n'+css)
+          p=Path('AndroidManifest.xml')
+          s=p.read_text()
+          assert 'android:versionCode="94"' in s and 'android:versionName="1.0.93"' in s
+          s=s.replace('android:versionCode="94"','android:versionCode="95"').replace('android:versionName="1.0.93"','android:versionName="1.0.94"')
+          p.write_text(s)
+          p=Path('build.sh')
+          s=p.read_text()
+          assert 'Database_Clienti_1.0.93.apk' in s
+          p.write_text(s.replace('Database_Clienti_1.0.93.apk','Database_Clienti_1.0.94.apk'))
+          PY
           node --check assets/app.js
           node --check assets/app-classic.js
           bash build.sh
