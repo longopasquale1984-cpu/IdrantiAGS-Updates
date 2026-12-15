@@ -1,8 +1,8 @@
 {
-  "versionCode": 98,
-  "versionName": "1.0.97",
-  "publishedAt": "2026-12-15T12:42:47.920816+00:00",
-  "notes": "Aggiornamento Database Clienti 1.0.97",
-  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.97.apk",
-  "sha256": "afbb56c5787379211758b8ba6663f326f0f2439d2e07b905e5e88eb336cb1d8a"
+  "versionCode": 99,
+  "versionName": "1.0.98",
+  "publishedAt": "2026-12-15T12:47:13.683456+00:00",
+  "notes": "Aggiornamento Database Clienti 1.0.98",
+  "apkUrl": "https://raw.githubusercontent.com/longopasquale1984-cpu/IdrantiAGS-Updates/main/database-clienti/Database_Clienti_1.0.98.apk",
+  "sha256": "5888f1c05dc2214b23ef38f0370a53bd2b479ab4bf2828d8ee8b72f7edcfbf27"
 }
