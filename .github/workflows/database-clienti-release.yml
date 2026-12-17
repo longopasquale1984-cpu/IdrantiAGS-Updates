@@ -409,9 +409,9 @@ jobs:
               p=Path('assets')/name
               p.write_text(p.read_text()+'\n'+css)
           p=Path('AndroidManifest.xml')
-          p.write_text(p.read_text().replace('android:versionCode="94"','android:versionCode="100"').replace('android:versionName="1.0.93"','android:versionName="1.0.99"'))
+          p.write_text(p.read_text().replace('android:versionCode="94"','android:versionCode="101"').replace('android:versionName="1.0.93"','android:versionName="1.0.100"'))
           p=Path('build.sh')
-          p.write_text(p.read_text().replace('Database_Clienti_1.0.93.apk','Database_Clienti_1.0.99.apk'))
+          p.write_text(p.read_text().replace('Database_Clienti_1.0.93.apk','Database_Clienti_1.0.100.apk'))
           PY
           python3 - <<'PY'
           from pathlib import Path
@@ -463,7 +463,7 @@ jobs:
               HttpURLConnection conn=(HttpURLConnection)new URL("https://routing.openstreetmap.de/routed-car/route/v1/driving/"+coords+"?overview=false&steps=false&generate_hints=false").openConnection();
               conn.setConnectTimeout(12000);
               conn.setReadTimeout(15000);
-              conn.setRequestProperty("User-Agent","DatabaseClienti/1.0.99");
+              conn.setRequestProperty("User-Agent","DatabaseClienti/1.0.100");
               JSONObject result;
               try{result=new JSONObject(read(conn));}finally{conn.disconnect();}
               if(!"Ok".equals(result.optString("code")))throw new Exception();
@@ -503,26 +503,35 @@ jobs:
            };
            function update(){
             if(screen!=='today'||!native)return;
-            const visits=db.appointments.filter(a=>!a.deleted&&a.date===M.today()&&a.time&&['pending','done'].includes(a.status))
+            const visits=db.appointments.filter(a=>!a.deleted&&a.date===M.today()&&a.time&&a.status==='pending')
              .sort((a,b)=>a.time.padStart(5,'0').localeCompare(b.time.padStart(5,'0')));
             const positions=new Map(visits.map((a,i)=>[a.id,i]));
             for(const line of document.querySelectorAll('#main [data-leg99]')){
              const i=positions.get(line.dataset.leg99);
-             if(!i){line.hidden=true;continue;}
-             const prev=visits[i-1],dest=visits[i];
-             const from=routeTarget(prev),to=routeTarget(dest);
+             if(i===undefined||i+1>=visits.length){line.hidden=true;continue;}
+             const origin=visits[i],dest=visits[i+1];
+             const from=routeTarget(origin),to=routeTarget(dest);
              const key=JSON.stringify([dest.date,from,to]);
              const item=cache.get(key);
-             const prefix='Da '+cn(prev.client)+' ('+prev.time+')';
              line.hidden=false;
-             line.textContent=prefix+' · ';
-             const b=document.createElement('b');
-             line.append(b);
-             if(item&&item.until>Date.now()){
-              b.textContent=item.text;
+             line.className='travel-estimate next-stop100';
+             const title=document.createElement('span');
+             title.textContent='Prossima tappa · '+dest.time+' → '+cn(dest.client);
+             line.replaceChildren(title);
+             if(item&&item.until>Date.now()&&item.ok){
+              const distance=document.createElement('strong'),duration=document.createElement('strong');
+              distance.textContent=item.km.toFixed(1).replace('.',',')+' km';
+              duration.textContent='≈ '+item.minutes+' min';
+              line.append(distance,duration);
               continue;
              }
-             b.textContent='Calcolo percorso…';
+             const state=document.createElement('span');
+             line.append(state);
+             if(item&&item.until>Date.now()){
+              state.textContent='Percorso non disponibile';
+              continue;
+             }
+             state.textContent='Calcolo percorso…';
              if(active)continue;
              const token='leg'+(++sequence);
              active={token,key};
@@ -535,7 +544,7 @@ jobs:
             if(!active||active.token!==r.token)return;
             clearTimeout(timer);
             const ok=Number.isFinite(r.km)&&Number.isFinite(r.minutes);
-            cache.set(active.key,{until:Date.now()+(ok?3600000:60000),text:ok?r.km.toFixed(1).replace('.',',')+' km · ≈ '+r.minutes+' min':'Percorso non disponibile'});
+            cache.set(active.key,{until:Date.now()+(ok?3600000:60000),ok,km:r.km,minutes:r.minutes});
             active=null;
             update();
            };
@@ -545,8 +554,10 @@ jobs:
           })();
           """
           css="""
-          #main .appointment [data-leg99]:not([hidden]){display:block;margin:4px 0 8px;padding:4px 2px;font-size:.88rem;line-height:1.35;overflow-wrap:anywhere}
-          #main .appointment [data-leg99] b{white-space:nowrap}
+          #main .appointment [data-leg99][hidden]{display:none!important}
+          #main .appointment .next-stop100{display:flex!important;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;gap:3px 18px;margin:6px 0 9px;padding:7px 10px;box-sizing:border-box;border-inline-start:3px solid #26988a}
+          #main .appointment .next-stop100>span{display:block;flex:0 0 100%;min-width:0;font-size:.84rem!important;line-height:1.25;font-weight:600;overflow-wrap:anywhere}
+          #main .appointment .next-stop100>strong{font-size:1.12rem!important;line-height:1.2;font-weight:800;white-space:nowrap;flex:0 0 auto}
           """
           for suffix in ('','-classic'):
               p=Path('assets/app'+suffix+'.js')
