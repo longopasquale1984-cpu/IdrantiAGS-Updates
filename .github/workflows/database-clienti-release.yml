@@ -15,15 +15,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Inspect day route functions
+      - name: Inspect Android routing methods
         run: |
           python3 - <<'PY'
           import zipfile,re
           z=zipfile.ZipFile("DatabaseClienti_source.zip")
           for f in z.namelist():
-              if f.endswith(('/app.js','/model.js')):
+              if f.endswith('.java'):
                   lines=z.read(f).decode().splitlines()
                   for i,line in enumerate(lines):
-                      if re.search(r'distance|route|travel|Arrivo|todayHTML|appointmentCard|haversine|km\b|Da completare',line,re.I):
-                          print('SRC',f.split('/')[-1],i,line[:4500])
+                      if re.search(r'dayMapRoute|osrm|[Rr]oute\(|[Rr]oute[A-Z]|[Gg]eocode\(|followPlace|[Rr]outing|\.distanceTo',line):
+                          print('SRC',f.split('/')[-1],i,line[:2500])
           PY
